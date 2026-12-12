@@ -41,7 +41,7 @@ Antigravity leaves your source files untouched and works inside `report_workspac
 1. Open `report_workspace/deliverables/Final_Project_Report.docx` and check `SCREENSHOT_INSERTION_GUIDE.md` + `REPORT_QA.md`.
 2. Replace Chapter 5 screenshot boxes: **Right-click → Change Picture → This Device...** *(or click once, press `Delete`, and paste)*.
 3. Fill any remaining cover/declaration placeholders.
-4. Update page numbers (entries at/after Chapter 5 stay blank until screenshots are added): press **`Ctrl + A`**, then **`F9`** → **Update entire table** → **OK**.
+4. Update page numbers if your screenshots shift any pages: press **`Ctrl + A`**, then **`F9`** → **Update entire table** → **OK**.
 5. Save with **`Ctrl + S`**.
 
 ## Output Structure

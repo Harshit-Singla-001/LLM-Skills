@@ -24,7 +24,7 @@ The default target is approximately **40 pages**, including front matter, refere
 7. Inspect the actual project repository before writing technical content.
 8. Generate explanatory diagrams from verified project information and **visually inspect every generated diagram image** to guarantee zero text overflow or clipping.
 9. Never fabricate actual application screenshots.
-10. Insert visible, single-click deletable/replaceable screenshot placeholder boxes (never plain unboxed text and never nested Word table cells) wherever genuine application screenshots are unavailable (without cluttered warning paragraphs in the DOCX).
+10. Insert visible, single-click deletable/replaceable screenshot placeholder boxes (never plain unboxed text and never nested Word table cells)—reserving **2 screenshot spaces** (strictly max **2** per page, never 3)—wherever genuine application screenshots are unavailable (without cluttered warning paragraphs in the DOCX).
 11. Center page numbers in the footer starting at **`1`** on the second page (Candidate Declaration), with no page number on the Title Page.
 12. Complete the full report-generation and inspection workflow instead of stopping at an outline or script.
 13. Do not claim successful completion until the final DOCX has been reopened, fields/TOC numbers updated, and layout thresholds verified.
@@ -259,7 +259,7 @@ Write formal academic English. For every major feature, explain its purpose, act
 
 - Paper size: A4 (`21.0 cm x 29.7 cm`).
 - Orientation: Portrait.
-- Margins: 1 inch (`2.54 cm`) on all sides.
+- Margins: 1 inch (`2.54 cm`) on all sides for the Title Page and main report (`CHAPTER 1` onward); preliminary pages between the Title Page and Chapter 1 use extra top spacing (~`1.5–1.65 in` top margin / extra vertical space above content per Section 9.2).
 - Main body font: Times New Roman, `12 pt`, Regular.
 - Body alignment: Justified.
 - Line spacing: `1.5`.
@@ -267,6 +267,7 @@ Write formal academic English. For every major feature, explain its purpose, act
 
 ### 9.2 Paragraph and Caption Spacing (in Points `pt`)
 
+- **Extra top spacing over content on pages between Title Page and Chapter 1**: Add **`36–48 pt`** (`~0.5–0.65 in`) of extra vertical space above the top heading/content on all preliminary pages between Page 1 (Title Page) and the first page of Chapter 1 (`Candidate Declaration`, `Certificate`, `Acknowledgement`, `Table of Contents`, `List of Figures`, `List of Tables`, and `Abstract`). Apply this via a `~1.5–1.65 in` top margin on that front-matter Word section (then switch to `1 inch` top margin at `CHAPTER 1` with continuous Arabic numbering) or via an uncollapsed top spacer so Word does not collapse `space_before` after page breaks.
 - **After major chapter part / numbered section completion**: **`20 pt`** (`space_after = Pt(20)` on the concluding paragraph/block before the next major section).
 - **After sub-part / subsection paragraph or list item completion**: **`15 pt`** (`space_after = Pt(15)`).
 - **After every figure caption**: **`20 pt`** (`space_after = Pt(20)`).
@@ -287,7 +288,7 @@ Write formal academic English. For every major feature, explain its purpose, act
 | Table captions | Times New Roman | 12 pt | Bold | Black (`#000000`) | Center |
 | Footer page number | Times New Roman | 10 pt | Regular | Dark/Neutral Grey | Center |
 
-**Do not use green or bright accent colors on the project title, headings, or table headers** unless an explicit institutional template specifies it; default to classic academic black typography and neutral light-grey table headers matching the reference PDF/DOCX. **Do not center numbered section or subsection headings.**
+**Do not use green or bright accent colors on the project title, headings, or table headers** unless an explicit institutional template specifies it; default to classic academic black typography and neutral light-grey table headers matching the reference PDF/DOCX. **Do not center numbered section or subsection headings.** *(This monochrome rule applies to document text, headings, and tables only—explanatory diagrams in Section 10.1 must be colorful.)*
 
 ### 9.4 Page Numbering and Centered Footer Design
 
@@ -303,8 +304,8 @@ Write formal academic English. For every major feature, explain its purpose, act
 
 - Use dotted leaders (`WD_TAB_LEADER.DOTS`) with right-aligned page numbers (or clean 3-column academic layout with right-aligned page numbers).
 - Use real Word `PAGEREF` fields pointing to bookmarks placed on every heading, figure caption, and table caption (or a native Word `TOC` field).
-- After building the DOCX, run Microsoft Word field update (`doc.Fields.Update()`, `doc.Repaginate()`) and **verify the actual rendered page numbers** in the TOC, List of Figures, and List of Tables. Never allow all pre-screenshot entries to show `1` or stale placeholder numbers.
-- **Entries From/After Chapter 5 User-Screenshot Upload Area**: Whenever screenshot placeholder boxes are left in Chapter 5 for the user to insert images later, populate accurate Word-updated page numbers for every entry **before** the Chapter 5 screenshot upload area, and **leave the Page No. blank** in the Table of Contents, List of Figures, and List of Tables for all entries **at and after** the screenshot upload area (including the screenshot figures themselves, Chapters 6–7, References, Appendices, and any post-screenshot tables), because user-uploaded screenshots will shift subsequent pagination. (If genuine screenshots are already embedded at build time, populate verified page numbers for all entries.)
+- After building the DOCX, run Microsoft Word field update (`doc.Fields.Update()`, `doc.Repaginate()`) and **verify the actual rendered page numbers** in the TOC, List of Figures, and List of Tables. Never allow entries to show `1` or stale placeholder numbers.
+- **Populate Page Numbers for All Entries From the Start**: Because Chapter 5 reserves only **2** screenshot placeholder spaces per page sized to realistic screenshot proportions (Section 10.2), user-inserted screenshots fit cleanly in that reserved 2-per-page layout without shifting pagination. Populate accurate, Word-updated page numbers for **every entry from start to end** in the Table of Contents, List of Figures, and List of Tables—including the Chapter 5 screenshot figures, Chapters 6–7, References, Appendices, and any post-screenshot tables. **Never leave post-screenshot page numbers blank.**
 
 ### 9.6 Smart Pagination, Thresholds, and Dynamic Image Sizing
 
@@ -330,6 +331,7 @@ Generate diagrams from the verified project architecture and implementation, and
 
 - Save all generated diagrams inside `report_workspace/assets/figures/`.
 - Use Python (`matplotlib`, `graphviz`, `PIL`, `networkx`, or SVG rendering). **Never use ASCII art** as a final report figure.
+- **Colorful Diagrams Required (Never Black-and-White / Monochrome)**: Generate all explanatory and design diagrams (system architecture, UML, DFD, ER, Gantt/WBS, and workflow diagrams) in **color**—never black-and-white or grayscale. Use a clean, high-contrast color palette (e.g., distinct soft tinted node fills with matching darker colored borders and header bands—such as blue, teal, amber, indigo, and coral—to differentiate layers, actors, modules, and entities, paired with crisp dark readable text and clear arrows).
 - Ensure diagrams are crisp, high-DPI (e.g., 250–300 DPI), and sized cleanly for A4 portrait width.
 
 **Mandatory Diagram Visual Verification Gate**:
@@ -346,10 +348,11 @@ Never create fake application screenshots.
 
 If genuine screenshots are unavailable and the application cannot be captured, insert a **visible, single-click deletable and replaceable screenshot placeholder box** in the DOCX:
 
+- **Reserve Only 2 Screenshot Spaces (Strictly Max 2 Per Page, Never 3)**: Whenever leaving space for user-inserted screenshots in Chapter 5, insert **only 2 screenshot placeholder spaces** (never pack 3 boxes onto one page, because only 2 real screenshots fit cleanly on a page). If additional screenshot pages are explicitly needed, place strictly **at most 2 placeholder boxes per page**.
 - **Do NOT leave plain unboxed text** (such as a bare `[INSERT PROJECT SCREENSHOT: ...]` text line, which leaves an empty-looking gap with no dedicated upload/drop box).
 - **Do NOT wrap the placeholder in a Word table cell (`w:tbl`)** (table cells trap pasted images and cannot be removed with a single Delete/Backspace keypress).
 - **Do NOT insert red/orange `USER ACTION REQUIRED:` instruction paragraphs** below the placeholder inside the DOCX (the figure caption already identifies which screenshot to insert).
-- **Required Implementation — Generated Placeholder Image Box (or Word Picture Content Control)**: Generate a clean, high-DPI dashed-border rectangular placeholder PNG (e.g., `5.8 in × 2.8 in`, light slate fill `#F8FAFC`, dashed border `#64748B`, centered `[INSERT PROJECT SCREENSHOT HERE]` label and screen title) inside `report_workspace/assets/figures/` and insert it as a standard inline image (`add_picture()`)—optionally wrapped in a Word Picture Content Control (`w:sdt`/`w:picture`)—followed by the centered italic caption `Figure X.Y: <Screen / Interface Name>` (`20 pt` spacing after). This gives the user a crisp visual upload box that can be replaced in one step (**Right-click → Change Picture**) or deleted cleanly with a single `Delete` key before pasting an image of any dimensions.
+- **Required Implementation — Generated Placeholder Image Box (or Word Picture Content Control)**: Generate a clean, high-DPI dashed-border rectangular placeholder PNG sized to realistic screenshot proportions (e.g., `5.8 in × 3.6 in` so **2** boxes plus captions fill one A4 page cleanly, light slate fill `#F8FAFC`, dashed border `#64748B`, centered `[INSERT PROJECT SCREENSHOT HERE]` label and screen title) inside `report_workspace/assets/figures/` and insert it as a standard inline image (`add_picture()`)—optionally wrapped in a Word Picture Content Control (`w:sdt`/`w:picture`)—followed by the centered italic caption `Figure X.Y: <Screen / Interface Name>` (`20 pt` spacing after). This gives the user a crisp visual upload box that can be replaced in one step (**Right-click → Change Picture**) or deleted cleanly with a single `Delete` key before pasting a screenshot without shifting subsequent pages.
 - Document detailed capture instructions (target URL, required UI elements, privacy warnings) in `report_workspace/deliverables/SCREENSHOT_INSERTION_GUIDE.md`.
 
 If genuine screenshots are supplied, crop only unnecessary chrome, redact secrets/PII, and prefer synthetic/demonstration data.
@@ -419,12 +422,12 @@ Use one final report filename: `report_workspace/deliverables/Final_Project_Repo
 1. Identify the active project root and inspect source code.
 2. Run the Pre-Draft Interactive Intake (confirm project title, page count default 40, and front-matter source/details).
 3. Create `report_workspace/`, `REPORT_DOSSIER.md`, `REPORT_OUTLINE.md`, and `FIGURE_MANIFEST.md`.
-4. Generate all explanatory PNG diagrams and **visually inspect each image file** to fix any box-overflow or overlap issues before continuing.
-5. Draft modular Markdown chapters (concise timeless Abstract, 3–4 column test table, essentials-only Appendix, replaceable screenshot placeholder boxes).
-6. Build `Final_Project_Report.docx` via `python-docx` + OOXML (`20 pt` spacing after major chapter parts and figure captions, `15 pt` after sub-parts, centered footer page number starting at `1` on Page 2, dotted-leader `PAGEREF` fields).
+4. Generate all explanatory PNG diagrams in clean color (never black-and-white/monochrome) and **visually inspect each image file** to fix any box-overflow or overlap issues before continuing.
+5. Draft modular Markdown chapters (concise timeless Abstract, 3–4 column test table, essentials-only Appendix, 2 replaceable screenshot placeholder boxes per screenshot page).
+6. Build `Final_Project_Report.docx` via `python-docx` + OOXML (`36–48 pt` extra top spacing over content on preliminary pages between Title Page and Chapter 1, `20 pt` spacing after major chapter parts and figure captions, `15 pt` after sub-parts, centered footer page number starting at `1` on Page 2, dotted-leader `PAGEREF` fields).
 7. Reopen `Final_Project_Report.docx` using Word COM (`Word.Application`), run `Fields.Update()` and `Repaginate()`, and programmatically inspect:
    - Total page count against target (~40 pages).
-   - Actual evaluated TOC / List of Figures / List of Tables page numbers (confirming zero stale `1`s before the Chapter 5 screenshot area, and blank Page No. entries at/after the screenshot area when placeholders are left for user upload).
+   - Actual evaluated TOC / List of Figures / List of Tables page numbers (confirming zero stale `1`s and verified page numbers populated for **all** entries from start to end—including Chapter 5 screenshot figures, Chapters 6–7, References, Appendices, and post-screenshot tables).
    - Sub-topic start positions (80% page threshold — push sub-topics starting below 80% or leaving 2–3 orphan lines).
    - Chapter ending page fill (30% minimum rule — eliminate sparse `< 30%` trailing chapter pages).
    - Large whitespace before tall images (scale down image height proportionally to fill space).
@@ -440,17 +443,17 @@ Before reporting completion, verify:
 - [ ] Project title, target page count (default ~40), and front-matter details confirmed with user (or explicit placeholders/dummy values per user choice).
 - [ ] Technical claims verified against source code; no secrets or sensitive data exposed.
 - [ ] Abstract is concise and free of volatile runtime metrics (counts/spend totals).
-- [ ] Every generated diagram PNG was visually inspected and has zero box-overflow or label clipping.
-- [ ] Body uses Times New Roman `12 pt`, Justified, `1.5` line spacing; A4 Portrait, 1-inch margins.
+- [ ] Every generated diagram PNG is cleanly colorful (never black-and-white/monochrome), was visually inspected, and has zero box-overflow or label clipping.
+- [ ] Body uses Times New Roman `12 pt`, Justified, `1.5` line spacing; A4 Portrait, 1-inch margins (with `~1.5–1.65 in` top margin / `~36–48 pt` extra top spacing over content on pages between Title Page and Chapter 1).
 - [ ] Paragraph spacing: `20 pt` after major chapter parts, `15 pt` after sub-parts, `20 pt` after figure captions.
 - [ ] Title page has no page number; Arabic page `1` starts on Page 2 (Candidate Declaration) and continues uninterrupted.
 - [ ] Footer page number is centered (`Times New Roman 10 pt`) with a thin grey top line.
-- [ ] Formatting matches the reference PDF/DOCX monochrome academic palette (Black `#000000` project title/headings, light-grey table headers with black text — no green title or header accents).
-- [ ] TOC, List of Figures, and List of Tables show verified, distinct Word-updated page numbers for all entries before the Chapter 5 screenshot upload area, and leave Page No. blank for entries at/after the screenshot upload area when placeholders remain for user upload.
+- [ ] Formatting matches the reference PDF/DOCX monochrome academic palette for text/headings/tables (Black `#000000` project title/headings, light-grey table headers with black text — no green title or header accents; explanatory diagrams remain colorful).
+- [ ] TOC, List of Figures, and List of Tables show verified, distinct Word-updated page numbers for **all** entries from start to end (including Chapter 5 screenshot figures, Chapters 6–7, References, and Appendices; zero blank or stale `1` entries).
 - [ ] Sub-topics do not start below 80% of a page or leave 2–3 orphan lines; large gaps before images are fixed via proportional image resizing; chapters do not end with `< 30%` page fill.
 - [ ] Chapter 6 test table uses a clean 3–4 column layout with honest, evidence-based statuses.
 - [ ] Appendices contain essentials only.
-- [ ] Screenshot placeholders are visible single-click replaceable/deletable image boxes (never plain unboxed text, never a `w:tbl` table cell, no red/orange instruction text in DOCX) and documented in `SCREENSHOT_INSERTION_GUIDE.md`.
+- [ ] Screenshot placeholders reserve only **2** spaces (strictly max **2** per page, never 3, sized around `5.8 in × 3.6 in` so real screenshots fit without shifting pagination), are visible single-click replaceable/deletable image boxes (never plain unboxed text, never a `w:tbl` table cell, no red/orange instruction text in DOCX), and are documented in `SCREENSHOT_INSERTION_GUIDE.md`.
 - [ ] Final file exists at `report_workspace/deliverables/Final_Project_Report.docx`, was reopened and inspected, and **zero PDFs were generated**.
 
 ## 15. Final Deliverables
