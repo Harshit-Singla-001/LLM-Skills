@@ -1,6 +1,6 @@
 # Academic Project Report Skill for Google Antigravity
 
-Uses [`project-report.md`](./project-report.md) (`academic-project-report`) to inspect your codebase and build an editable Word report (`Final_Project_Report.docx`, ~40 pages by default).
+Uses [`project-report.md`](./project-report.md) (`academic-project-report`) to inspect your codebase and build an editable Word report (`<Project_Name>_Report.docx`, ~40 pages by default).
 
 ## Before You Start
 
@@ -34,11 +34,11 @@ Antigravity leaves your source files untouched and works inside `report_workspac
 1. Inspects code safely (never copies `.env` secrets) and writes `working/REPORT_DOSSIER.md`.
 2. Generates diagrams in `assets/figures/` and visually checks each PNG for clipping or overlap.
 3. Drafts Front Matter, Chapters 1–7, References, and essential Appendices (`DOCX` only—never `PDF`).
-4. Builds `deliverables/Final_Project_Report.docx`, updates Word fields, and checks page breaks.
+4. Builds `deliverables/<Project_Name>_Report.docx`, updates Word fields, and checks page breaks.
 
 ## 5. Finish in Microsoft Word
 
-1. Open `report_workspace/deliverables/Final_Project_Report.docx` and check `SCREENSHOT_INSERTION_GUIDE.md` + `REPORT_QA.md`.
+1. Open `report_workspace/deliverables/<Project_Name>_Report.docx` and check `SCREENSHOT_INSERTION_GUIDE.md` + `REPORT_QA.md`.
 2. Replace Chapter 5 screenshot boxes: **Right-click → Change Picture → This Device...** *(or click once, press `Delete`, and paste)*.
 3. Fill any remaining cover/declaration placeholders.
 4. Update page numbers if your screenshots shift any pages: press **`Ctrl + A`**, then **`F9`** → **Update entire table** → **OK**.
@@ -52,5 +52,5 @@ your-project/report_workspace/
 ├── assets/        # Verified PNG diagrams & screenshots
 ├── scripts/       # Diagram & DOCX build/check scripts
 ├── working/       # Dossier, outline, figure manifest, progress log
-└── deliverables/  # Final_Project_Report.docx, SCREENSHOT_INSERTION_GUIDE.md, REPORT_QA.md
+└── deliverables/  # <Project_Name>_Report.docx, SCREENSHOT_INSERTION_GUIDE.md, REPORT_QA.md
 ```

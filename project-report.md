@@ -58,13 +58,13 @@ Do not copy outdated or incorrect technical claims from a previous report simply
 Before drafting report content or generating the DOCX, ask the user (using interactive questions or concise structured prompts) to confirm all missing project parameters so placeholders are minimized and page targets match expectations:
 
 1. **Project Name / Report Title**: Confirm the exact formal title of the project to display on the cover page and declarations.
-2. **Target Page Count**: Confirm the required numbered page count (default is **40 numbered pages** excluding the unnumbered Title Page—so the final page displays **`40`** and total physical pages = `41`—or accept an institution-specific numbered-page target such as `50` or `60`).
+2. **Target Page Count**: Confirm the required page count (default **`40`**, or accept an institution-specific target such as `50` or `60`). Keep the user-facing question and options concise and clean (e.g., `"Target page count?"` with options `"40 pages (Recommended)"`, `"50 pages"`, `"60 pages"`—**do not** put internal pagination notes like `"(excluding the unnumbered Title Page)"` or `"(41 total physical pages...)"` inside the question prompt or options). Internally, apply the confirmed count `N` as `N` numbered pages (`1..N` starting on Candidate Declaration, plus the unnumbered Title Page = `N + 1` physical pages).
 3. **Front-Matter & Institutional Details**: Ask the user how they want to populate Title Page, Candidate Declaration, Certificate, and Acknowledgement fields (Candidate Name, Roll/Registration No., Degree/Programme, Department, Institution/College Name, Internal Supervisor Name & Designation, Course Coordinator / HOD, Training Organization & Training Dates if applicable, and Submission Date), offering three explicit options:
    - **Provide a file path** in the workspace from which these details can be read.
    - **Enter the details directly** in chat.
    - **Use dummy / placeholder values** cleanly marked for later replacement.
 
-If the user explicitly asks to proceed immediately with defaults/placeholders, use **40 numbered pages** (`41` physical pages including the unnumbered Title Page) and clearly marked placeholders.
+If the user explicitly asks to proceed immediately with defaults/placeholders, use **40** numbered pages (`Title Page` + `1–40`) and clearly marked placeholders.
 
 ## 4. Repository Inspection and Project Investigation
 
@@ -304,8 +304,8 @@ Write formal academic English. For every major feature, explain its purpose, act
 
 - Use dotted leaders (`WD_TAB_LEADER.DOTS`) with right-aligned page numbers (or clean 3-column academic layout with right-aligned page numbers).
 - **No Orphan Chapter Titles in TOC**: Set `keep_with_next = True` on every `CHAPTER X:` entry paragraph in the Table of Contents so a chapter heading never sits alone at the bottom of a TOC page separated from its first numbered section (`X.1`).
-- Use real Word `PAGEREF` fields pointing to bookmarks placed on every heading, figure caption, and table caption (or a native Word `TOC` field).
-- After building the DOCX, run Microsoft Word field update (`doc.Fields.Update()`, `doc.Repaginate()`) and **verify the actual rendered page numbers** in the TOC, List of Figures, and List of Tables. Never allow entries to show `1` or stale placeholder numbers.
+- Use real Word `PAGEREF` fields pointing to unique, Word-safe alphanumeric/underscore bookmarks (`_Toc_ch1`, `_Toc_sec_1_1`, max 40 chars, starting with a letter/underscore—no spaces, colons, or hyphens) placed directly around the target heading or caption text (or a native Word `TOC` field), and set `<w:updateFields w:val="true"/>` in `word/settings.xml`.
+- After building the DOCX, open it **read-write** in Microsoft Word COM (`Word.Application`), run `doc.Repaginate()`, update every field (`for f in doc.Fields: f.Update()`, `doc.Fields.Update()`, `doc.Repaginate()`), **save (`doc.Save()`) before closing**, and **verify the actual rendered page numbers** in the TOC, List of Figures, and List of Tables from the saved file. Never allow repeated placeholder numbers (such as all `1`s or all `5`s across chapters) or equal page numbers across distinct chapters; chapter page numbers must strictly increase (`Abstract < Chapter 1 < Chapter 2 < ... < Chapter 7 < References < Appendices`).
 - **Populate Page Numbers for All Entries From the Start**: Because Chapter 5 reserves only **2** screenshot placeholder spaces per page sized to realistic screenshot proportions (Section 10.2), user-inserted screenshots fit cleanly in that reserved 2-per-page layout without shifting pagination. Populate accurate, Word-updated page numbers for **every entry from start to end** in the Table of Contents, List of Figures, and List of Tables—including the Chapter 5 screenshot figures, Chapters 6–7, References, Appendices, and any post-screenshot tables. **Never leave post-screenshot page numbers blank.**
 
 ### 9.6 Smart Pagination, Thresholds, and Dynamic Image Sizing
@@ -412,25 +412,37 @@ project-root/
     │   └── PROGRESS.md
     │
     └── deliverables/
-        ├── Final_Project_Report.docx
+        ├── <Project_Name>_Report.docx
         ├── SCREENSHOT_INSERTION_GUIDE.md
         └── REPORT_QA.md
 ```
 
-Use one final report filename: `report_workspace/deliverables/Final_Project_Report.docx`.
+Use one final report filename named after the confirmed Project Name: `report_workspace/deliverables/<Project_Name>_Report.docx` (sanitizing `\ / : * ? " < > |` and spaces into clean underscores, or `<Project_Name>.docx` if the title already ends with `Report`). **Never name the output `Final_Project_Report.docx`.**
 
 ## 13. DOCX Generation & Layout Verification Workflow
 
+When tracking progress with `update_steps`, always execute these **7 distinct steps**—**never collapse building the DOCX and updating Word fields / verifying layout into a 5-step list**:
+
+1. Inspect source code and project structure
+2. Create dossier, outline, and figure manifest
+3. Generate and visually inspect colorful diagrams
+4. Draft modular Markdown report chapters
+5. Build project-named DOCX with Word formatting
+6. Update Word fields and verify layout thresholds *(standalone mandatory step—never merge into Step 5)*
+7. Finalize QA report and screenshot guide
+
+Detailed execution sequence:
+
 1. Identify the active project root and inspect source code.
-2. Run the Pre-Draft Interactive Intake (confirm project title, page count default 40, and front-matter source/details).
+2. Run the Pre-Draft Interactive Intake (confirm project title, page count default `40`, and front-matter source/details cleanly without internal page-math clutter).
 3. Create `report_workspace/`, `REPORT_DOSSIER.md`, `REPORT_OUTLINE.md`, and `FIGURE_MANIFEST.md`.
 4. Generate all explanatory PNG diagrams in clean color (never black-and-white/monochrome) and **visually inspect each image file** to fix any box-overflow or overlap issues before continuing.
 5. Draft modular Markdown chapters (concise timeless Abstract, 3–4 column test table, essentials-only Appendix, 2 replaceable screenshot placeholder boxes per screenshot page).
-6. Build `Final_Project_Report.docx` via `python-docx` + OOXML (`36–48 pt` extra top spacing over content on preliminary pages between Title Page and Chapter 1, `20 pt` spacing after major chapter parts and figure captions, `15 pt` after sub-parts, centered footer page number starting at `1` on Page 2, dotted-leader `PAGEREF` fields, `keep_with_next = True` on TOC `CHAPTER` rows, `page_break_before = True` on chapter/forced headings instead of standalone `add_page_break()` paragraphs, and collapsed `1–2 pt` post-table mandatory paragraphs).
-7. Reopen `Final_Project_Report.docx` using Word COM (`Word.Application`), run `Fields.Update()` and `Repaginate()`, and programmatically inspect **every physical page (`1..total_pages`)**:
+6. Build `report_workspace/deliverables/<Project_Name>_Report.docx` via `python-docx` + OOXML (`36–48 pt` extra top spacing over content on preliminary pages between Title Page and Chapter 1, `20 pt` spacing after major chapter parts and figure captions, `15 pt` after sub-parts, centered footer page number starting at `1` on Page 2, valid Word-safe bookmarks + dotted-leader `PAGEREF` fields, `<w:updateFields w:val="true"/>`, `keep_with_next = True` on TOC `CHAPTER` rows, `page_break_before = True` on chapter/forced headings instead of standalone `add_page_break()` paragraphs, and collapsed `1–2 pt` post-table mandatory paragraphs).
+7. In a dedicated verification pass, reopen `<Project_Name>_Report.docx` **read-write** using Word COM (`Word.Application`), run `doc.Repaginate()`, update every field (`for f in doc.Fields: f.Update()`, `doc.Fields.Update()`, `doc.Repaginate()`), **save (`doc.Save()`)**, and programmatically inspect **every physical page (`1..total_pages`)**:
    - **Target numbered page count**: Confirm the last physical page's footer/adjusted page number (`wdActiveEndAdjustedPageNumber`) matches the target (default **`40`** numbered pages = **`41`** total physical pages including the unnumbered Title Page).
    - **Zero completely empty pages**: Fail and fix immediately if any physical page has `0%` fill or no visible text/images.
-   - **Actual evaluated TOC / List of Figures / List of Tables page numbers**: Confirm zero stale `1`s, zero orphan `CHAPTER X:` lines split from `X.1` at the bottom of a TOC page, and verified page numbers populated for **all** entries from start to end—including Chapter 5 screenshot figures, Chapters 6–7, References, Appendices, and post-screenshot tables.
+   - **Actual evaluated TOC / List of Figures / List of Tables page numbers**: Read back the saved TOC/LOF/LOT entries and confirm zero stale constant numbers (never all `1`s or all `5`s), strictly increasing page numbers across all chapters (`Abstract < Chapter 1 < Chapter 2 < ... < Chapter 7 < References < Appendices`), zero orphan `CHAPTER X:` lines split from `X.1` at the bottom of a TOC page, and verified page numbers matching every target bookmark.
    - **Sub-topic start positions**: 80% page threshold — push sub-topics starting below 80% or leaving 2–3 orphan lines.
    - **`< 30%` page fill elimination across all main-report pages**: Check every page in Chapters 1–7, References, and Appendices (including pages immediately preceding a `page_break_before` screenshot or subsection break); whenever any page has `< 30%` vertical fill, reduce content in the preceding section so the extra spillover page is removed, then rebalance if needed to hit the target final page number (`40`).
    - **Large whitespace before tall images**: Scale down image height proportionally to fill space.
@@ -452,18 +464,18 @@ Before reporting completion, verify:
 - [ ] Title page has no page number; Arabic page `1` starts on Page 2 (Candidate Declaration) and continues uninterrupted.
 - [ ] Footer page number is centered (`Times New Roman 10 pt`) with a thin grey top line.
 - [ ] Formatting matches the reference PDF/DOCX monochrome academic palette for text/headings/tables (Black `#000000` project title/headings, light-grey table headers with black text — no green title or header accents; explanatory diagrams remain colorful).
-- [ ] TOC, List of Figures, and List of Tables show verified, distinct Word-updated page numbers for **all** entries from start to end (including Chapter 5 screenshot figures, Chapters 6–7, References, and Appendices; zero blank or stale `1` entries), and no `CHAPTER` entry in the TOC sits orphaned at the bottom of a page without its `X.1` subsection.
+- [ ] TOC, List of Figures, and List of Tables show verified, distinct, Word-updated & saved page numbers for **all** entries from start to end (including Chapter 5 screenshot figures, Chapters 6–7, References, and Appendices; zero blank or stuck repeated numbers like `1` or `5`; strictly increasing across chapters), and no `CHAPTER` entry in the TOC sits orphaned at the bottom of a page without its `X.1` subsection.
 - [ ] Zero completely empty (`0%`-fill) pages anywhere in the DOCX; sub-topics do not start below 80% of a page or leave 2–3 orphan lines; large gaps before images are fixed via proportional image resizing; no page in Chapters 1–7, References, or Appendices has `< 30%` vertical content fill before any chapter or forced page break (eliminated by reducing content in the preceding section).
 - [ ] Chapter 6 test table uses a clean 3–4 column layout with honest, evidence-based statuses.
 - [ ] Appendices contain essentials only.
 - [ ] Screenshot placeholders reserve only **2** spaces (strictly max **2** per page, never 3, sized around `5.8 in × 3.6 in` so real screenshots fit without shifting pagination), are visible single-click replaceable/deletable image boxes (never plain unboxed text, never a `w:tbl` table cell, no red/orange instruction text in DOCX), and are documented in `SCREENSHOT_INSERTION_GUIDE.md`.
-- [ ] Final file exists at `report_workspace/deliverables/Final_Project_Report.docx`, was reopened and inspected, and **zero PDFs were generated**.
+- [ ] Final file is named after the project (`report_workspace/deliverables/<Project_Name>_Report.docx`, never `Final_Project_Report.docx`), was reopened/updated/saved and inspected, and **zero PDFs were generated**.
 
 ## 15. Final Deliverables
 
 Save all three deliverables inside `report_workspace/deliverables/`:
 
-1. `Final_Project_Report.docx`
+1. `<Project_Name>_Report.docx`
 2. `SCREENSHOT_INSERTION_GUIDE.md`
 3. `REPORT_QA.md`
 
