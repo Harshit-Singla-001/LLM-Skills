@@ -167,7 +167,7 @@ Follow the institution's supplied report structure whenever one exists. Otherwis
 8. **Abstract**:
    - Keep the Abstract **concise and timeless** (~250–350 words across 3–4 focused paragraphs).
    - Summarize the problem domain, objectives, core technology stack, architecture, key features, and academic contribution.
-   - **Do NOT include volatile runtime figures** (such as current customer counts, exact live database row totals, or fluctuating transaction/spending numbers) that change over time.
+   - **Do NOT hardcode mutable or non-fixed runtime/dataset numbers**: Never hardcode exact counts that can change over time or across runs/environments (such as live/seeded customer counts, database row totals, transaction counts, or fluctuating spending totals like `505` records or `$48,290`). Whenever scale or dataset size must be mentioned, write it **approximately** based on context (e.g., `500+` or `around 500` instead of `505`; `1,000+` instead of `1,042`). Reserve exact numbers strictly for fixed architectural or configuration constants (e.g., `3` tiers, `8` tables, `12` bcrypt rounds).
 
 ### Main Report
 
