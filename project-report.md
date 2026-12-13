@@ -1,6 +1,6 @@
 ---
 name: academic-project-report
-description: Investigates an active software project and creates a complete, evidence-based academic or industrial-training report as an editable Word DOCX. Interactively confirms project scope and front-matter details, inspects source code, generates and visually verifies explanatory diagrams, inserts visible single-click replaceable screenshot placeholder boxes, applies smart pagination and layout thresholds, builds the report (default ~40 pages), and performs document quality checks. DOCX output only; never generate or deliver PDF files.
+description: Investigates an active software project and creates a complete, evidence-based academic or industrial-training report as an editable Word DOCX. Interactively confirms project scope and front-matter details, inspects source code, generates and visually verifies explanatory diagrams, inserts visible single-click replaceable screenshot placeholder boxes, applies smart pagination and layout thresholds, builds the report (default 51–60 main-body pages starting at Chapter 1), and performs document quality checks. DOCX output only; never generate or deliver PDF files.
 ---
 
 # Academic Project Report Skill — Google Antigravity
@@ -11,7 +11,7 @@ Act as the project investigator, technical analyst, diagram generator, report wr
 
 Create a complete, professionally formatted academic or industrial-training project report as an editable Microsoft Word `.docx` file.
 
-The default target is **40 numbered pages** (excluding the unnumbered Title Page—so Arabic page **`1`** starts on Page 2 and the **final page displays page number `40`**, making **41 total physical pages**), covering front matter (from Candidate Declaration onward), main chapters, references, and essential appendices, unless the user or institution specifies otherwise. Do not add filler content to reach the page target.
+The default target is **51–60 numbered main-body pages** (default **`55`** numbered pages, where Arabic page **`1`** starts on the first page of **Chapter 1: Introduction** and preliminary pages between Title Page and Chapter 1 use lowercase Roman numerals `i, ii, iii, ...`), covering front matter, 6 main chapters, references, and essential appendices, unless the user or institution specifies otherwise. Do not add filler content to reach the page target.
 
 ### Mandatory rules
 
@@ -19,13 +19,13 @@ The default target is **40 numbered pages** (excluding the unnumbered Title Page
 2. Never generate, export, or deliver a PDF.
 3. Store every generated report artifact, draft, diagram, script, and deliverable inside a dedicated `report_workspace/` folder.
 4. Do not scatter drafts, scripts, diagrams, or temporary files in the main project root.
-5. Do not modify original application source files.
+5. **Strict Read-Only Source Rule (NEVER Edit App Code)**: Do not modify original application source files, configs, or database files—even when running the app to capture screenshots. If the app fails to start, has a missing dependency, or requires credentials/login, **stop immediately** and use `ask_question` (MCQ) to present solution options to the user (never silently patch the codebase).
 6. Interactively confirm project title, target page count, and front-matter details with the user before drafting (see Section 3).
 7. Inspect the actual project repository before writing technical content.
 8. Generate explanatory diagrams from verified project information and **visually inspect every generated diagram image** to guarantee zero text overflow or clipping.
 9. Never fabricate actual application screenshots.
 10. Insert visible, single-click deletable/replaceable screenshot placeholder boxes (never plain unboxed text and never nested Word table cells)—reserving **2 screenshot spaces** (strictly max **2** per page, never 3)—wherever genuine application screenshots are unavailable (without cluttered warning paragraphs in the DOCX).
-11. Center page numbers in the footer starting at **`1`** on the second page (Candidate Declaration), with no page number on the Title Page.
+11. Number preliminary pages (between Title Page and Chapter 1) in lowercase Roman numerals (`i, ii, iii, ...`) and start Arabic page numbering at **`1`** on the first page of **Chapter 1: Introduction**, centered in the footer, with no page number on the Title Page.
 12. Complete the full report-generation and inspection workflow instead of stopping at an outline or script.
 13. Do not claim successful completion until the final DOCX has been reopened, fields/TOC numbers updated, and layout thresholds verified.
 
@@ -58,17 +58,23 @@ Do not copy outdated or incorrect technical claims from a previous report simply
 Before drafting report content or generating the DOCX, ask the user (using interactive questions or concise structured prompts) to confirm all missing project parameters so placeholders are minimized and page targets match expectations:
 
 1. **Project Name / Report Title**: Confirm the exact formal title of the project to display on the cover page and declarations.
-2. **Target Page Count**: Confirm the required page count (default **`40`**, or accept an institution-specific target such as `50` or `60`). Keep the user-facing question and options concise and clean (e.g., `"Target page count?"` with options `"40 pages (Recommended)"`, `"50 pages"`, `"60 pages"`—**do not** put internal pagination notes like `"(excluding the unnumbered Title Page)"` or `"(41 total physical pages...)"` inside the question prompt or options). Internally, apply the confirmed count `N` as `N` numbered pages (`1..N` starting on Candidate Declaration, plus the unnumbered Title Page = `N + 1` physical pages).
-3. **Front-Matter & Institutional Details**: Ask the user how they want to populate Title Page, Candidate Declaration, Certificate, and Acknowledgement fields (Candidate Name, Roll/Registration No., Degree/Programme, Department, Institution/College Name, Internal Supervisor Name & Designation, Course Coordinator / HOD, Training Organization & Training Dates if applicable, and Submission Date), offering three explicit options:
+2. **Target Page Count**: Confirm the required main-body page count (default **`51–60` pages**, targeting **`55`** numbered pages starting from Chapter 1, or accept an institution-specific target such as `40–50` or `60+`). Keep the user-facing question and options concise and clean (e.g., `"Target main-body page count?"` with options `"51–60 pages (Recommended)"`, `"40–50 pages"`, `"60+ pages"`—**do not** put internal pagination math inside the question prompt or options).
+3. **Front-Matter & Institutional Details**: Ask the user how they want to populate Title Page, Certificate, Candidate Declaration, and Acknowledgement fields (Candidate Name, Roll/Registration No., Semester & Batch, Degree/Programme, Department, Institution/College Name, Internal Supervisor Name & Designation, Course Coordinator / HOD, Training Organization & Training Dates if applicable, and Submission Date), offering three explicit options:
+   - **Use dummy / placeholder values** cleanly marked for later replacement.
    - **Provide a file path** in the workspace from which these details can be read.
    - **Enter the details directly** in chat.
-   - **Use dummy / placeholder values** cleanly marked for later replacement.
+4. **Chapter 5 Project Screenshots**: Ask using `ask_question` (MCQ) how the user wants to handle application screenshots in Chapter 5:
+   - **`Allow Antigravity to run the app & capture real screenshots automatically (Recommended, strictly read-only — no code edits)`**: Launch the app without modifying any source/config files, capture genuine UI/CLI screenshots, and embed them cleanly (max 2 per page). If the app fails to start or requires login/setup, stop and ask the user via `ask_question` with solution options (e.g., *User starts/fixes app & retry*, *Switch to placeholders*, or *Skip screenshots*).
+   - **`Insert replaceable screenshot placeholders (I will add screenshots myself later)`**: Reserve clean, single-click replaceable screenshot placeholder boxes (strictly max 2 per page) in Chapter 5.
+   - **`No — skip screenshots and cover Chapter 5 with verified content`**: Omit screenshot placeholder boxes completely and instead fill Chapter 5 with verified UI/route interaction tables, module-by-module functional walkthroughs, sample API/CLI/database schema outputs, and explanatory result/workflow diagrams so the target `51–60` page count is cleanly met.
 
-If the user explicitly asks to proceed immediately with defaults/placeholders, use **40** numbered pages (`Title Page` + `1–40`) and clearly marked placeholders.
+If the user explicitly asks to proceed immediately with defaults/placeholders, use **55** numbered main-body pages (`51–60` range starting at Chapter 1), clearly marked placeholders, and **include screenshot placeholders** in Chapter 5 unless told otherwise.
 
 ## 4. Repository Inspection and Project Investigation
 
 Before writing the report, identify the active project root and inspect its directory structure.
+
+First, **check for any existing sibling workspace folders** in the project root (`ppt_workspace/`, `synopsis_workspace/`, `assets/`, or an existing `report_workspace/`) and reuse verified resources (dossiers like `PPT_DOSSIER.md`, `SLIDE_DECK_CONTENT.md`, `SYNOPSIS_DOSSIER.md`, generated diagrams, captured screenshots, and confirmed metadata) to save processing—cross-checking key facts against the source code.
 
 Do not assume the README provides a complete description of the project.
 
@@ -157,99 +163,88 @@ Follow the institution's supplied report structure whenever one exists. Otherwis
 
 ### Front Matter
 
-1. **Title Page** (no visible page number).
-2. **Candidate Declaration** (Arabic page `1` starts here; includes student signature/name/roll no. and Course Coordinator / Head of Department signature and seal block).
-3. **Certificate** (includes training/project duration, organization/institution, degree, and supervisor signature/date block; leave official signatures/seals blank).
-4. **Acknowledgement** (acknowledges institutional leadership, HOD, faculty, and project supervisor using user-provided details or placeholders).
-5. **Table of Contents** (all entries with accurate, Word-updated page numbers).
-6. **List of Figures** (all figure captions with accurate, Word-updated page numbers).
-7. **List of Tables** (all table captions with accurate, Word-updated page numbers).
-8. **Abstract**:
-   - Keep the Abstract **concise and timeless** (~250–350 words across 3–4 focused paragraphs).
-   - Summarize the problem domain, objectives, core technology stack, architecture, key features, and academic contribution.
-   - **Do NOT hardcode mutable or non-fixed runtime/dataset numbers**: Never hardcode exact counts that can change over time or across runs/environments (such as live/seeded customer counts, database row totals, transaction counts, or fluctuating spending totals like `505` records or `$48,290`). Whenever scale or dataset size must be mentioned, write it **approximately** based on context (e.g., `500+` or `around 500` instead of `505`; `1,000+` instead of `1,042`). Reserve exact numbers strictly for fixed architectural or configuration constants (e.g., `3` tiers, `8` tables, `12` bcrypt rounds).
+1. **Title Page** (no visible page number; includes report type e.g. `MAJOR PROJECT REPORT` / `TRAINING REPORT` in `24 pt` Bold, `On`, Project Title in `16–24 pt` Bold, `SUBMITTED BY:` Name/Roll No./Semester/Batch, `Under the guidance of` Supervisor/CC, Institution Logo placeholder, and Department/Institution/City-Pin).
+2. **Certificate** (lowercase Roman page `i` starts here; certifies completion/partial completion of training/project during `<period>` in `<Organization/Institution>` for `<Degree>`, with `(Signature of Project Supervisor)` and `Date:`).
+3. **Candidate Declaration** (Roman page `ii`; authentic record declaration for `<Semester>` academic work during `<period>` under `<Project Guide/CCs>`, `Date:`, Student Name/Roll No. signature block, `Examined by:` 1–4 signature slots, and `Head of Department (Signature and Seal)`).
+4. **Acknowledgement** (Roman page `iii`; acknowledges Director/Principal, HOD, Project Supervisor/Guide, and faculty using user-provided details or placeholders).
+5. **Abstract** (Roman page `iv`; concise, reference-free, and timeless ~250–350 words across 3–4 focused paragraphs summarizing problem domain, objectives, core technology stack, architecture, key features, and academic contribution—never hardcode mutable runtime/dataset counts).
+6. **Table of Contents** (Roman page `v`; lists headings and sub-headings from Acknowledgement/Abstract onward plus Chapters 1–6, References, and Appendices with accurate Word-updated page numbers; **exclude Title Page and Certificate from the Table of Contents**).
+7. **List of Figures** (Roman page `vi`; exact captions as they appear **below** figures, with `1.5` line spacing and accurate page numbers).
+8. **List of Tables** (Roman page `vii`; exact captions as they appear **above** tables, with `1.5` line spacing and accurate page numbers).
+9. **List of Abbreviations / Symbols / Nomenclature** *(include when domain acronyms exist; Roman page `viii`, `1.5` line spacing)*.
 
-### Main Report
+### Main Report (6 Chapters)
 
-**Chapter 1: Introduction**
+**Chapter 1: Introduction** *(Arabic page `1` starts on the first page of Chapter 1)*
 
-- 1.1 Introduction and Background
-- 1.2 Project Definition
-- 1.3 Statement / Declaration of the Problem
-- 1.4 Project Objectives and Purposes
-- 1.5 Architecture Overview / Existing and Proposed Systems
-- 1.6 Project Scope (Inclusions, Exclusions, Target Users)
-- 1.7 System Overview / Data Visualization (where applicable)
-- 1.8 Chapter Summary
+- 1.1 Introduction to Project
+- 1.2 Project Category (e.g., Internet-based, Application/System Development, AI/ML, Industry Automation, Network/System Administration)
+- 1.3 Objectives and Scope of the Project
+- 1.4 Problem Formulation and Identification of Need
+- 1.5 Existing System and Literature Review
+- 1.6 Proposed System
+- 1.7 Unique Features of the System
 
-**Chapter 2: Survey of Technology**
+**Chapter 2: Requirement Analysis and System Specification**
 
-- Technology Stack Overview table
-- Programming languages actually used
-- Frontend technologies
-- Backend technologies
-- Database technologies
-- Machine learning / AI / security / supporting libraries actually used
+- 2.1 Feasibility Study (Technical, Economical, Operational)
+- 2.2 Software Requirement Specification (SRS): Data, Functional, Performance, Dependability, Maintainability, Security, and Look-and-Feel Requirements
+- 2.3 Validation
+- 2.4 Expected Hurdles
+- 2.5 SDLC Model Used
 
-Do not include unrelated technologies.
+**Chapter 3: System Design**
 
-**Chapter 3: System Analysis and Design**
+- 3.1 Design Approach (Function-oriented or Object-oriented) and System Architecture
+- 3.2 Detailed Design and Methodology
+- 3.3 Structured Analysis and Design Tools (DFDs, Data Dictionary, Structured Charts, Flowcharts, and UML Use Case / Class / Sequence / Activity Diagrams)
+- 3.4 User Interface Design
+- 3.5 Database Design:
+  - 3.5.1 ER Diagrams
+  - 3.5.2 Normalization and Schema Structure
+  - 3.5.3 Database Manipulation
+  - 3.5.4 Database Connection Controls and Strings *(never disclose `.env` secrets)*
 
-- Requirement analysis (Functional, Non-functional, Software, Hardware, Data requirements)
-- Feasibility analysis (Technical, Economic, Operational)
-- Planning and scheduling (Gantt chart, PERT / Work Breakdown Structure)
-- Conceptual models (UML diagrams: Use Case, Class, Component, Sequence, Activity, and Data-Flow Diagrams relevant to the project)
+**Chapter 4: Implementation, Testing, and Maintenance**
 
-**Chapter 4: System Design**
+- 4.1 Introduction to Languages, IDEs, Tools, and Technologies Used
+- 4.2 Coding Standards and Key Module Implementation *(concise, focused snippets only)*
+- 4.3 Project Scheduling (PERT, Gantt Charts, Work Breakdown Structure)
+- 4.4 Testing Techniques, Test Plans, and Test Cases:
+  - Use a **clean, simple 3–4 column native Word table** (`Test ID` | `Test Description` | `Expected Result` | `Status`) so text remains crisp and readable without awkward word wrapping.
+  - Use only actual observed test outcomes (`Pass` / `Fail`). Mark any unexecuted test honestly as `Not executed`.
 
-- System architecture
-- Database design (ER diagram and normalized table/collection schema tables)
-- Module description
-- API / route design
-- Authentication, authorization, and core workflow/algorithm design
-- Code brief explanation (concise, focused snippets only)
+**Chapter 5: Results and Discussions**
 
-**Chapter 5: System Implementation**
+- 5.1 User Interface Representation and Brief Description of Modules
+- 5.2 Snapshots of System with Brief Detail of Each *(genuine captures or clean single-click replaceable placeholder boxes—strictly max 2 per page)*
+- 5.3 Back-End Representation (Database Tables/Collections Snapshots or Verified Schema Output with Brief Description)
 
-- Development environment and project structure
-- Module-wise frontend, backend, database, and ML/algorithm implementation
-- Validation and security mechanisms
-- Screenshots of the system (genuine captures or clean deletable placeholders)
-- Definition, goal, and method of testing (or deployment details where verified)
+**Chapter 6: Conclusion and Future Scope** *(Keep Conclusions concise, ~2 pages)*
 
-**Chapter 6: Test Cases**
-
-Use a **clean, simple 3–4 column native Word table** so text remains crisp and readable without awkward word wrapping:
-
-- `Test ID` | `Test Description` | `Expected Result` | `Status`
-
-Use only actual observed test outcomes (`Pass` / `Fail`). Mark any unexecuted test honestly as `Not executed`.
-
-**Chapter 7: Conclusion and Future Scope**
-
-- Project summary and achievement of objectives
-- Key architectural/technical outcomes
-- Limitations
-- Learning and experience
-- Future scope and enhancements
+- 6.1 Conclusion and Achievement of Objectives
+- 6.2 Individual / Team Role and Learning Experience
+- 6.3 Limitations
+- 6.4 Future Scope and Enhancements
 
 ### References and Essential Appendices
 
-- **References**: Genuine, traceable sources matching in-text citations (prefer official documentation for the technologies used; never invent authors, dates, URLs, or DOIs).
-- **Appendices (Essentials Only)**: Include only strictly relevant reference details (e.g., Environment Variables reference without secrets). Omit non-essential verbose appendices (such as synthetic dataset generator parameter dumps). Include institutional sheets (such as Attendance Sheet / Evaluation Sheet) only if explicitly required by the institution/user.
+- **References / Bibliography**: Genuine, traceable sources in **IEEE format** matching in-text citations (e.g., `[1] Author, "Title", Journal/Documentation, Vol., Year`); never invent authors, dates, URLs, or DOIs.
+- **Appendices / Annexures (Essentials Only)**: Include only strictly relevant reference details (e.g., Environment Variables reference without secrets, Development Environment). Omit non-essential verbose dumps.
 
 ## 8. Page Target and Writing Quality
 
-The default target is **40 numbered pages** (excluding the unnumbered Title Page, so the final page displays **`40`** = **41 total physical pages**; adjustable per user instruction). Suggested planning distribution for 40 numbered pages (`41` physical pages including the unnumbered Title Page):
+The default target is **51–60 numbered main-body pages** (default **`55`** numbered pages starting at Arabic page `1` on **Chapter 1: Introduction**; preliminary pages use Roman numerals `i, ii, iii, ...`, and the Title Page is unnumbered). Suggested planning distribution for ~55 main-body pages:
 
 | Section | Approximate pages |
 |---|---:|
-| Front matter (Title Page + numbered pages 1–7/8) | 8–9 |
-| Chapters 1–2 | 7–8 |
-| Chapters 3–4 | 10–11 |
-| Chapter 5 | 7–8 |
-| Chapter 6 | 2 |
-| Chapter 7, References & Essential Appendix | 3–4 |
+| Front matter (Unnumbered Title Page + Roman `i–viii`) | 8–10 |
+| Chapter 1: Introduction | 7–9 |
+| Chapter 2: Requirement Analysis & SRS | 8–10 |
+| Chapter 3: System Design | 13–15 |
+| Chapter 4: Implementation, Testing & Maintenance | 11–13 |
+| Chapter 5: Results and Discussions | 6–8 |
+| Chapter 6: Conclusion, Future Scope, References & Appendix | 4–5 |
 
 Write formal academic English. For every major feature, explain its purpose, actor/user, workflow, implementation, data involved, validation/security, and limitations. Avoid generic textbook filler, repeated explanations, unsupported comparisons, and artificial subsections.
 
@@ -259,7 +254,7 @@ Write formal academic English. For every major feature, explain its purpose, act
 
 - Paper size: A4 (`21.0 cm x 29.7 cm`).
 - Orientation: Portrait.
-- Margins: 1 inch (`2.54 cm`) on all sides for the Title Page and main report (`CHAPTER 1` onward); preliminary pages between the Title Page and Chapter 1 use extra top spacing (~`1.5–1.65 in` top margin / extra vertical space above content per Section 9.2).
+- Margins: **`3.5 cm`** left (binding margin), **`2.5 cm`** top, and **`1.25 cm`** right and bottom (or `2.0–2.5 cm` right/bottom if an institutional template specifies) for the main report (`CHAPTER 1` onward); preliminary pages between the Title Page and Chapter 1 use extra top spacing (~`1.5–1.65 in` top margin / extra vertical space above content per Section 9.2).
 - Main body font: Times New Roman, `12 pt`, Regular.
 - Body alignment: Justified.
 - Line spacing: `1.5`.
@@ -277,15 +272,16 @@ Write formal academic English. For every major feature, explain its purpose, act
 
 | Element | Font | Size | Style | Color | Alignment |
 |---|---|---:|---|---|---|
-| Main report title | Times New Roman | 18 pt | Bold | Black (`#000000`) or per reference PDF/DOCX | Center |
-| Project name / degree lines on cover | Times New Roman | 14 pt | Bold | Black (`#000000`) or per reference PDF/DOCX | Center |
-| Front-matter headings | Times New Roman | 14 pt | Bold | Black (`#000000`) | Center |
-| Chapter headings | Times New Roman | 14 pt | Bold, uppercase | Black (`#000000`) | Center |
+| Report header / cover title | Times New Roman | 24 pt | Bold | Black (`#000000`) | Center |
+| Project title / degree lines on cover | Times New Roman | 14–16 pt | Bold | Black (`#000000`) | Center |
+| Front-matter headings | Times New Roman | 16 pt | Bold | Black (`#000000`) | Center |
+| Chapter headings | Times New Roman | 18 pt | Bold, uppercase | Black (`#000000`) | Center |
 | Numbered section headings (`1.1`) | Times New Roman | 14 pt | Bold | Black (`#000000`) | Left |
 | Numbered subsection headings (`1.1.1`) | Times New Roman | 12 pt | Bold | Black (`#000000`) | Left |
+| Deep sub-headings (`1.2.3.1`) | Times New Roman | 12 pt | Regular / Italic | Black (`#000000`) | Left |
 | Body text | Times New Roman | 12 pt | Regular | Black (`#000000`) | Justified |
-| Figure captions | Times New Roman | 11 pt | Italic | Black (`#000000`) | Center |
-| Table captions | Times New Roman | 12 pt | Bold | Black (`#000000`) | Center |
+| Figure captions *(below figure)* | Times New Roman | 11 pt | Italic | Black (`#000000`) | Center |
+| Table captions *(above table)* | Times New Roman | 12 pt | Bold | Black (`#000000`) | Center |
 | Footer page number | Times New Roman | 10 pt | Regular | Dark/Neutral Grey | Center |
 
 **Do not use green or bright accent colors on the project title, headings, or table headers** unless an explicit institutional template specifies it; default to classic academic black typography and neutral light-grey table headers matching the reference PDF/DOCX. **Do not center numbered section or subsection headings.** *(This monochrome rule applies to document text, headings, and tables only—explanatory diagrams in Section 10.1 must be colorful.)*
@@ -293,8 +289,8 @@ Write formal academic English. For every major feature, explain its purpose, act
 ### 9.4 Page Numbering and Centered Footer Design
 
 1. **Title Page (Page 1)**: No visible page number and no footer (`different_first_page_header_footer = True` or separate Section 1 with empty footer).
-2. **Candidate Declaration (Page 2)**: Arabic page numbering **starts at `1`** (configure a section break after Title Page with `restart` at `1`, or `w:pgNumType w:start="0"` so Page 2 displays `1`).
-3. **Continuous Numbering**: Arabic numbering (`1, 2, 3, ...`) continues uninterrupted through preliminary pages, Chapter 1, all subsequent chapters, references, and appendices without restarting.
+2. **Preliminary Pages (Certificate through Abbreviations)**: Lowercase **Roman numerals (`i, ii, iii, iv, ...`)** centered in the footer (configure Section 2 with `w:pgNumType w:fmt="lowerRoman" w:start="1"`).
+3. **Chapter 1 Onward (Main Report, References, Appendices)**: **Arabic page numbering starts at `1`** on the first page of **Chapter 1: Introduction** (configure Section 3 starting at `CHAPTER 1` with `w:pgNumType w:fmt="decimal" w:start="1"`) and continues uninterrupted (`1, 2, 3, ..., 51–60`).
 4. **Centered Footer**:
    - Thin grey horizontal top rule (`w:pBdr -> w:top`, e.g. `#9CA3AF`, `sz="6"`).
    - Real Word `PAGE` field **centered only** (`WD_ALIGN_PARAGRAPH.CENTER`), Times New Roman `10 pt`.
@@ -305,14 +301,14 @@ Write formal academic English. For every major feature, explain its purpose, act
 - Use dotted leaders (`WD_TAB_LEADER.DOTS`) with right-aligned page numbers (or clean 3-column academic layout with right-aligned page numbers).
 - **No Orphan Chapter Titles in TOC**: Set `keep_with_next = True` on every `CHAPTER X:` entry paragraph in the Table of Contents so a chapter heading never sits alone at the bottom of a TOC page separated from its first numbered section (`X.1`).
 - Use real Word `PAGEREF` fields pointing to unique, Word-safe alphanumeric/underscore bookmarks (`_Toc_ch1`, `_Toc_sec_1_1`, max 40 chars, starting with a letter/underscore—no spaces, colons, or hyphens) placed directly around the target heading or caption text (or a native Word `TOC` field), and set `<w:updateFields w:val="true"/>` in `word/settings.xml`.
-- After building the DOCX, open it **read-write** in Microsoft Word COM (`Word.Application`), run `doc.Repaginate()`, update every field (`for f in doc.Fields: f.Update()`, `doc.Fields.Update()`, `doc.Repaginate()`), **save (`doc.Save()`) before closing**, and **verify the actual rendered page numbers** in the TOC, List of Figures, and List of Tables from the saved file. Never allow repeated placeholder numbers (such as all `1`s or all `5`s across chapters) or equal page numbers across distinct chapters; chapter page numbers must strictly increase (`Abstract < Chapter 1 < Chapter 2 < ... < Chapter 7 < References < Appendices`).
-- **Populate Page Numbers for All Entries From the Start**: Because Chapter 5 reserves only **2** screenshot placeholder spaces per page sized to realistic screenshot proportions (Section 10.2), user-inserted screenshots fit cleanly in that reserved 2-per-page layout without shifting pagination. Populate accurate, Word-updated page numbers for **every entry from start to end** in the Table of Contents, List of Figures, and List of Tables—including the Chapter 5 screenshot figures, Chapters 6–7, References, Appendices, and any post-screenshot tables. **Never leave post-screenshot page numbers blank.**
+- After building the DOCX, open it **read-write** in Microsoft Word COM (`Word.Application`), run `doc.Repaginate()`, update every field (`for f in doc.Fields: f.Update()`, `doc.Fields.Update()`, `doc.Repaginate()`), **save (`doc.Save()`) before closing**, and **verify the actual rendered page numbers** in the TOC, List of Figures, and List of Tables from the saved file. Never allow repeated placeholder numbers (such as all `1`s or all `5`s across chapters) or equal page numbers across distinct chapters; front-matter entries must show Roman numerals (`i, ii, iii, ...`), and chapter page numbers must strictly increase (`Chapter 1 (1) < Chapter 2 < ... < Chapter 6 < References < Appendices`).
+- **Populate Page Numbers for All Entries From the Start**: Because Chapter 5 reserves only **2** screenshot placeholder spaces per page sized to realistic screenshot proportions (Section 10.2), user-inserted screenshots fit cleanly in that reserved 2-per-page layout without shifting pagination. Populate accurate, Word-updated page numbers for **every entry from start to end** in the Table of Contents, List of Figures, and List of Tables—including the Chapter 5 screenshot figures, Chapter 6, References, Appendices, and any post-screenshot tables. **Never leave post-screenshot page numbers blank.**
 
 ### 9.6 Smart Pagination, Thresholds, and Dynamic Image Sizing
 
 Apply these strict pagination quality rules during layout verification (using Word COM vertical position / page statistics):
 
-1. **New Chapters & Zero Empty Pages (Never Use `add_page_break()`)**: Every main Chapter (`CHAPTER 1` through `CHAPTER 7`, `REFERENCES`, `APPENDICES`) always starts on a new page using `page_break_before = True` (`w:pageBreakBefore`) directly on the heading paragraph itself—**never** insert standalone empty `doc.add_page_break()` (`<w:br w:type="page"/>`) paragraphs or extra empty spacer paragraphs immediately before a `page_break_before` heading. Whenever a Word table (such as Chapter 6 `Table 6.1` or Chapter 4 schema/API tables) sits near the bottom of a page, style its mandatory post-table paragraph at minimal height (`1–2 pt` font, `0 pt` before/after, single line spacing) and tighten table padding or preceding text if needed so that empty post-table paragraph never spills onto and creates a blank page.
+1. **New Chapters & Zero Empty Pages (Never Use `add_page_break()`)**: Every main Chapter (`CHAPTER 1` through `CHAPTER 6`, `REFERENCES`, `APPENDICES`) always starts on a new page using `page_break_before = True` (`w:pageBreakBefore`) directly on the heading paragraph itself—**never** insert standalone empty `doc.add_page_break()` (`<w:br w:type="page"/>`) paragraphs or extra empty spacer paragraphs immediately before a `page_break_before` heading. Whenever a Word table (such as Chapter 4 `Table 4.1` or Chapter 3 schema/API tables) sits near the bottom of a page, style its mandatory post-table paragraph at minimal height (`1–2 pt` font, `0 pt` before/after, single line spacing) and tighten table padding or preceding text if needed so that empty post-table paragraph never spills onto and creates a blank page.
 2. **80% Page Threshold for Sub-Topics (No Blanket Page Breaks)**:
    - Do **not** force every sub-section/sub-topic onto a new page.
    - However, if a numbered sub-topic begins **below 80% of the page height** (in the bottom 20% of the page), OR if placing it there leaves only **2–3 trailing lines** before pushing its diagram/table onto the next page, push that sub-topic cleanly to start on the next page (or tune preceding paragraph spacing/content/image sizing so the break lands cleanly).
@@ -348,7 +344,9 @@ If any visual defect is found, widen boxes, increase figure dimensions/padding, 
 
 Never create fake application screenshots.
 
-If genuine screenshots are unavailable and the application cannot be captured, insert a **visible, single-click deletable and replaceable screenshot placeholder box** in the DOCX:
+If the user chose **No screenshots** in Section 3, **omit screenshot placeholder boxes** and cover Chapter 5 using verified UI/route tables, module walkthroughs, sample API/database outputs, and explanatory diagrams.
+
+If the user chose **Yes (include screenshots)** and genuine screenshots are unavailable and the application cannot be captured, insert a **visible, single-click deletable and replaceable screenshot placeholder box** in the DOCX:
 
 - **Reserve Only 2 Screenshot Spaces (Strictly Max 2 Per Page, Never 3)**: Whenever leaving space for user-inserted screenshots in Chapter 5, insert **only 2 screenshot placeholder spaces** (never pack 3 boxes onto one page, because only 2 real screenshots fit cleanly on a page). If additional screenshot pages are explicitly needed, place strictly **at most 2 placeholder boxes per page**.
 - **Do NOT leave plain unboxed text** (such as a bare `[INSERT PROJECT SCREENSHOT: ...]` text line, which leaves an empty-looking gap with no dedicated upload/drop box).
@@ -363,10 +361,12 @@ If genuine screenshots are supplied, crop only unnecessary chrome, redact secret
 
 ### Tables
 - Use native Word tables (`tblHeader` repeating header row, `cantSplit` on rows, 100% printable width).
+- **Zero Empty Table Rows**: Always initialize `doc.add_table(rows=1, cols=N)` (header row only) and append data rows via `table.add_row()`, skipping Markdown separator lines (`|---|---|`) and blank lines—never pre-allocate empty rows and then call `add_row()`, which leaves blank rows at the top of tables.
+- **No Raw LaTeX or Markdown Leaks**: Never emit raw LaTeX (`$...$`, `\mathbf`, `\mathcal`, `\text{`) or unparsed Markdown (`**`, `###`) into Word paragraphs or table cells; render formulas using clean Unicode math (`xᵢ`, `∈`, `∑`, `≤`, `→`) or formatted Word runs.
 - Style tables cleanly like the reference PDF/DOCX: light neutral grey header fill (e.g., `#D9D9D9` / `#E5E7EB`) with bold Black (`#000000`) header text and crisp borders—never green/teal header shading.
 - Never use screenshots for ordinary report tables.
 - Add bold centered numbered captions above tables and reference them in prose.
-- Keep column counts reasonable (especially **3–4 columns** for Chapter 6 Test Cases) so headers and values never wrap awkwardly mid-word.
+- Keep column counts reasonable (especially **3–4 columns** for Chapter 4 Test Cases) so headers and values never wrap awkwardly mid-word.
 
 ### Code
 - Include only relevant short snippets (`Consolas` 9.5–10 pt inside light-shaded block), explaining what the code does. Never paste entire source files.
@@ -392,7 +392,7 @@ project-root/
     │
     ├── content/
     │   ├── front-matter.md
-    │   ├── chapter-01.md ... chapter-07.md
+    │   ├── chapter-01.md ... chapter-06.md
     │   ├── references.md
     │   └── appendices.md
     │
@@ -434,18 +434,19 @@ When tracking progress with `update_steps`, always execute these **7 distinct st
 Detailed execution sequence:
 
 1. Identify the active project root and inspect source code.
-2. Run the Pre-Draft Interactive Intake (confirm project title, page count default `40`, and front-matter source/details cleanly without internal page-math clutter).
+2. Run the Pre-Draft Interactive Intake (confirm project title, main-body page count default `55` within `51–60`, and front-matter source/details cleanly without internal page-math clutter).
 3. Create `report_workspace/`, `REPORT_DOSSIER.md`, `REPORT_OUTLINE.md`, and `FIGURE_MANIFEST.md`.
 4. Generate all explanatory PNG diagrams in clean color (never black-and-white/monochrome) and **visually inspect each image file** to fix any box-overflow or overlap issues before continuing.
-5. Draft modular Markdown chapters (concise timeless Abstract, 3–4 column test table, essentials-only Appendix, 2 replaceable screenshot placeholder boxes per screenshot page).
-6. Build `report_workspace/deliverables/<Project_Name>_Report.docx` via `python-docx` + OOXML (`36–48 pt` extra top spacing over content on preliminary pages between Title Page and Chapter 1, `20 pt` spacing after major chapter parts and figure captions, `15 pt` after sub-parts, centered footer page number starting at `1` on Page 2, valid Word-safe bookmarks + dotted-leader `PAGEREF` fields, `<w:updateFields w:val="true"/>`, `keep_with_next = True` on TOC `CHAPTER` rows, `page_break_before = True` on chapter/forced headings instead of standalone `add_page_break()` paragraphs, and collapsed `1–2 pt` post-table mandatory paragraphs).
+5. Draft modular Markdown chapters (concise timeless Abstract, 3–4 column test table in Chapter 4, essentials-only Appendix, 2 replaceable screenshot placeholder boxes per screenshot page in Chapter 5).
+6. Build `report_workspace/deliverables/<Project_Name>_Report.docx` via `python-docx` + OOXML (`3.5 cm` left / `2.5 cm` top / `1.25 cm` right & bottom margins, `36–48 pt` extra top spacing over content on preliminary pages between Title Page and Chapter 1, `20 pt` spacing after major chapter parts and figure captions, `15 pt` after sub-parts, unnumbered Title Page, lowercase Roman `i, ii, iii...` centered footer on preliminary pages, Arabic `1` starting on **Chapter 1: Introduction**, valid Word-safe bookmarks + dotted-leader `PAGEREF` fields, `<w:updateFields w:val="true"/>`, `keep_with_next = True` on TOC `CHAPTER` rows, `page_break_before = True` on chapter/forced headings instead of standalone `add_page_break()` paragraphs, and collapsed `1–2 pt` post-table mandatory paragraphs).
 7. In a dedicated verification pass, reopen `<Project_Name>_Report.docx` **read-write** using Word COM (`Word.Application`), run `doc.Repaginate()`, update every field (`for f in doc.Fields: f.Update()`, `doc.Fields.Update()`, `doc.Repaginate()`), **save (`doc.Save()`)**, and programmatically inspect **every physical page (`1..total_pages`)**:
-   - **Target numbered page count**: Confirm the last physical page's footer/adjusted page number (`wdActiveEndAdjustedPageNumber`) matches the target (default **`40`** numbered pages = **`41`** total physical pages including the unnumbered Title Page).
+   - **Target numbered page count**: Confirm the last physical page's footer/adjusted page number (`wdActiveEndAdjustedPageNumber`) falls in the confirmed target range (**`51–60`**, default **`55`** numbered main-body pages starting at `1` on Chapter 1).
    - **Zero completely empty pages**: Fail and fix immediately if any physical page has `0%` fill or no visible text/images.
-   - **Actual evaluated TOC / List of Figures / List of Tables page numbers**: Read back the saved TOC/LOF/LOT entries and confirm zero stale constant numbers (never all `1`s or all `5`s), strictly increasing page numbers across all chapters (`Abstract < Chapter 1 < Chapter 2 < ... < Chapter 7 < References < Appendices`), zero orphan `CHAPTER X:` lines split from `X.1` at the bottom of a TOC page, and verified page numbers matching every target bookmark.
+   - **Actual evaluated TOC / List of Figures / List of Tables page numbers**: Read back the saved TOC/LOF/LOT entries and confirm Roman numerals for preliminary pages (excluding Title Page & Certificate), zero stale constant numbers (never all `1`s or all `5`s), strictly increasing Arabic page numbers across all chapters (`Chapter 1 (1) < Chapter 2 < ... < Chapter 6 < References < Appendices`), zero orphan `CHAPTER X:` lines split from `X.1` at the bottom of a TOC page, and verified page numbers matching every target bookmark.
    - **Sub-topic start positions**: 80% page threshold — push sub-topics starting below 80% or leaving 2–3 orphan lines.
-   - **`< 30%` page fill elimination across all main-report pages**: Check every page in Chapters 1–7, References, and Appendices (including pages immediately preceding a `page_break_before` screenshot or subsection break); whenever any page has `< 30%` vertical fill, reduce content in the preceding section so the extra spillover page is removed, then rebalance if needed to hit the target final page number (`40`).
+   - **`< 30%` page fill elimination across all main-report pages**: Check every page in Chapters 1–6, References, and Appendices (including pages immediately preceding a `page_break_before` screenshot or subsection break); whenever any page has `< 30%` vertical fill, reduce content in the preceding section so the extra spillover page is removed, then rebalance if needed to hit the target `51–60` main-body page count.
    - **Large whitespace before tall images**: Scale down image height proportionally to fill space.
+   - **Table & Content Integrity Audit**: Programmatically scan every table in `doc.tables` (via `python-docx`) to confirm **zero completely blank rows**, and scan all paragraphs and table cells to confirm **zero raw LaTeX/Markdown leaks** (`$...$`, `\mathbf`, `\mathcal`, `\text{`, `**`, `###`).
 8. Rebuild and re-verify until all layout checks pass.
 9. Save `SCREENSHOT_INSERTION_GUIDE.md` and `REPORT_QA.md` in `report_workspace/deliverables/`.
 
@@ -455,18 +456,18 @@ Detailed execution sequence:
 
 Before reporting completion, verify:
 
-- [ ] Project title, target numbered page count (default **40** excluding the unnumbered Title Page, so the final page displays **`40`** = **41** total physical pages), and front-matter details confirmed with user (or explicit placeholders/dummy values per user choice).
+- [ ] Project title, target main-body page count (default **51–60**, targeting **55** numbered pages starting at Chapter 1), and front-matter details confirmed with user (or explicit placeholders/dummy values per user choice).
 - [ ] Technical claims verified against source code; no secrets or sensitive data exposed.
-- [ ] Abstract is concise and free of volatile runtime metrics (counts/spend totals).
+- [ ] Abstract is concise, reference-free, and uses approximate phrasing for any mutable counts (never hardcoded volatile totals).
 - [ ] Every generated diagram PNG is cleanly colorful (never black-and-white/monochrome), was visually inspected, and has zero box-overflow or label clipping.
-- [ ] Body uses Times New Roman `12 pt`, Justified, `1.5` line spacing; A4 Portrait, 1-inch margins (with `~1.5–1.65 in` top margin / `~36–48 pt` extra top spacing over content on pages between Title Page and Chapter 1).
-- [ ] Paragraph spacing: `20 pt` after major chapter parts, `15 pt` after sub-parts, `20 pt` after figure captions.
-- [ ] Title page has no page number; Arabic page `1` starts on Page 2 (Candidate Declaration) and continues uninterrupted.
+- [ ] Body uses Times New Roman `12 pt`, Justified, `1.5` line spacing; A4 Portrait, `3.5 cm` left / `2.5 cm` top / `1.25 cm` right & bottom margins (with `~1.5–1.65 in` top margin / `~36–48 pt` extra top spacing over content on pages between Title Page and Chapter 1).
+- [ ] Paragraph spacing: `20 pt` after major chapter parts, `15 pt` after sub-parts, `20 pt` after figure captions (figure captions **below** figures; table captions **above** tables).
+- [ ] Title page has no page number; preliminary pages use lowercase Roman numerals (`i, ii, iii, ...`); Arabic page **`1` starts on the first page of Chapter 1** and continues uninterrupted.
 - [ ] Footer page number is centered (`Times New Roman 10 pt`) with a thin grey top line.
-- [ ] Formatting matches the reference PDF/DOCX monochrome academic palette for text/headings/tables (Black `#000000` project title/headings, light-grey table headers with black text — no green title or header accents; explanatory diagrams remain colorful).
-- [ ] TOC, List of Figures, and List of Tables show verified, distinct, Word-updated & saved page numbers for **all** entries from start to end (including Chapter 5 screenshot figures, Chapters 6–7, References, and Appendices; zero blank or stuck repeated numbers like `1` or `5`; strictly increasing across chapters), and no `CHAPTER` entry in the TOC sits orphaned at the bottom of a page without its `X.1` subsection.
-- [ ] Zero completely empty (`0%`-fill) pages anywhere in the DOCX; sub-topics do not start below 80% of a page or leave 2–3 orphan lines; large gaps before images are fixed via proportional image resizing; no page in Chapters 1–7, References, or Appendices has `< 30%` vertical content fill before any chapter or forced page break (eliminated by reducing content in the preceding section).
-- [ ] Chapter 6 test table uses a clean 3–4 column layout with honest, evidence-based statuses.
+- [ ] Formatting matches the monochrome academic palette for text/headings/tables (Black `#000000` project title/headings, light-grey table headers with black text — no green title or header accents; explanatory diagrams remain colorful).
+- [ ] TOC (excluding Title Page and Certificate), List of Figures, and List of Tables show verified, distinct, Word-updated & saved page numbers for **all** entries from start to end (Roman numerals for front matter; strictly increasing Arabic numbers `1..51–60` across Chapters 1–6, References, and Appendices; zero blank or stuck repeated numbers like `1` or `5`), and no `CHAPTER` entry in the TOC sits orphaned at the bottom of a page without its `X.1` subsection.
+- [ ] Zero completely empty (`0%`-fill) pages anywhere in the DOCX; sub-topics do not start below 80% of a page or leave 2–3 orphan lines; large gaps before images are fixed via proportional image resizing; no page in Chapters 1–6, References, or Appendices has `< 30%` vertical content fill before any chapter or forced page break (eliminated by reducing content in the preceding section).
+- [ ] Chapter 4 test table (and all other tables) uses a clean layout with honest, evidence-based statuses and **zero empty/blank rows**; **zero raw LaTeX (`$...$`) or unparsed Markdown (`**`, `###`)** appears anywhere in the DOCX.
 - [ ] Appendices contain essentials only.
 - [ ] Screenshot placeholders reserve only **2** spaces (strictly max **2** per page, never 3, sized around `5.8 in × 3.6 in` so real screenshots fit without shifting pagination), are visible single-click replaceable/deletable image boxes (never plain unboxed text, never a `w:tbl` table cell, no red/orange instruction text in DOCX), and are documented in `SCREENSHOT_INSERTION_GUIDE.md`.
 - [ ] Final file is named after the project (`report_workspace/deliverables/<Project_Name>_Report.docx`, never `Final_Project_Report.docx`), was reopened/updated/saved and inspected, and **zero PDFs were generated**.

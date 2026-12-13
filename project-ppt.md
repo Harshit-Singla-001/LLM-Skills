@@ -16,7 +16,7 @@ Create a comprehensive, defense-ready **8-slide PowerPoint presentation** (defau
 1. **Dual Deliverable**: Produce both:
    - Structured slide-by-slide content with layout cues and speaker notes (`ppt_workspace/content/SLIDE_DECK_CONTENT.md`).
    - A clean, standalone, ready-to-run `python-pptx` script (`ppt_workspace/scripts/build_ppt.py`) and execute it to generate the final `.pptx` file (`ppt_workspace/deliverables/<Project_Name>_Presentation.pptx`).
-2. **Dedicated Workspace**: Store every generated artifact, dossier, script, preview render, and deliverable inside `ppt_workspace/`. Never scatter temporary files in the main project root or modify original application source files.
+2. **Dedicated Workspace & Strict Read-Only Source Rule**: Store every generated artifact, dossier, script, preview render, and deliverable inside `ppt_workspace/`. Never scatter temporary files in the main project root and **NEVER modify original application source files, configs, or database files**—even when running the app to capture screenshots. If the app fails to start, has a missing dependency, or requires login/API keys, **stop immediately** and use `ask_question` (MCQ) to present solution options to the user (never silently patch the codebase).
 3. **Interactive Intake First**: Confirm project title, slide count (default **8 slides**), and personal/institutional metadata with the user before drafting (see Section 3).
 4. **Codebase-Verified Facts & Approximate Mutable Numbers**: Inspect the actual project repository before writing technical content. Never invent features, tech stack versions, database collections, page counts, latency metrics, or test cases. **Never hardcode mutable or non-fixed parameters/counts** (such as live/seeded row counts, user/order totals, or fluctuating dataset sizes like `505` records)—always express mutable counts **approximately** based on context (e.g., `500+` or `around 500` instead of `505`), reserving exact numbers strictly for fixed structural constants (e.g., `3` tiers, `8` collections, `12` bcrypt rounds).
 5. **Concise Slide Density**: Slides are visual aids, not report pages. Use short, high-impact phrases, bold key terms, numbered cards, flow diagrams, and compact tables—**never** large, unreadable text paragraphs.
@@ -45,7 +45,7 @@ Use the following priority when sources disagree:
 
 ## 3. Pre-Draft Interactive Intake ("Grill-Me" Confirmation)
 
-Before asking questions, **check the workspace** for an existing report `.docx` in the project root folder or inside `report_workspace/deliverables/` (or `report_workspace/working/REPORT_DOSSIER.md`).
+Before asking questions, **check the workspace** for any existing sibling workspace folders (`report_workspace/`, `synopsis_workspace/`, `assets/`) or an existing report `.docx` in the project root folder or inside `report_workspace/deliverables/` (or `report_workspace/working/REPORT_DOSSIER.md`), and reuse verified dossiers, diagrams, screenshots, and metadata to save processing.
 
 Then ask the user concisely (using `ask_question` or structured prompts) to confirm:
 
@@ -61,12 +61,16 @@ Then ask the user concisely (using `ask_question` or structured prompts) to conf
      - **If a report `.docx` (or `REPORT_DOSSIER.md`) exists** in the root folder or `report_workspace/deliverables/`: show `Extract from existing report (<filename>)`.
      - **If NO report exists** in those locations: **do not** show the extract-from-report option; instead show `Provide a file path in the workspace`.
    - **Option 3**: `I will enter the details directly in chat`
+4. **Project Screenshots (Results Slide)**: Ask using `ask_question` (MCQ) how the user wants to handle project screenshots on the Results slide:
+   - **`Allow Antigravity to run the app & capture real screenshots automatically (Recommended, strictly read-only — no code edits)`**: Launch the app without modifying any source/config files, capture 2–3 genuine UI/CLI screenshots, and embed them cleanly. If the app fails to start or requires login/setup, stop and ask the user via `ask_question` with solution options (e.g., *User starts/fixes app & retry*, *Switch to placeholders*, or *Skip screenshots*).
+   - **`Insert replaceable screenshot placeholders (I will add screenshots myself later)`**: Reserve 2–3 clean dashed-border `[ Insert screenshot ]` boxes with route/screen captions.
+   - **`No — skip screenshots and fill with verified content`**: Omit screenshot placeholder boxes completely and fill that space with verified module highlights, key system/API outputs, or expanded verification metrics/test results so no empty placeholder boxes appear.
 
-If the user asks to proceed immediately with defaults, use **8 slides** and clean `[Placeholder]` values for any missing personal details.
+If the user asks to proceed immediately with defaults, use **8 slides**, clean `[Placeholder]` values for any missing personal details, and **include screenshot placeholders** unless told otherwise.
 
 ## 4. Repository Inspection and Evidence Dossier
 
-Before writing slide content, identify the active project root and inspect its structure. If an existing report or `report_workspace/working/REPORT_DOSSIER.md` is available, read it first and cross-check key facts against the source code.
+Before writing slide content, identify the active project root and inspect its structure. Check for any existing sibling workspace folders (`report_workspace/`, `synopsis_workspace/`, `assets/`) first—reuse verified dossiers (`REPORT_DOSSIER.md`, `SYNOPSIS_DOSSIER.md`), diagrams, screenshots, and metadata to save processing, and cross-check key facts against the source code.
 
 Inspect relevant files such as:
 
@@ -124,7 +128,7 @@ For each slide in `SLIDE_DECK_CONTENT.md`, include all 5 required elements:
   - Top row: 4 Dark Navy KPI/summary cards highlighting key system entities/metrics (e.g., `Total Records`, `Pending Review`, `Resolved`, `Active Users` — labeled `"live count"` or verified static counts, never fabricated numbers).
   - Bottom row (2 equal wide cards): **User Experience Pipeline** (onboarding, submission, tracking with optional status pills) and **Administrative & Security Controls** (moderation, RBAC, rate limiting/lockout).
 - **Slide 7: Results, Screenshots & System Verification**
-  - Top row: 2–3 clean dashed-border **`[ Insert screenshot ]`** placeholder boxes (or genuine verified screenshots if supplied) with bold route/screen captions underneath.
+  - Top row: If the user chose **Yes (include screenshots)**, show 2–3 clean dashed-border **`[ Insert screenshot ]`** placeholder boxes (or genuine verified screenshots if supplied) with bold route/screen captions underneath. If the user chose **No screenshots**, replace this area with verified key module highlights, sample system/API outputs, or verification metrics.
   - Bottom row: Compact **Testing & Verification** summary — either 3 large Teal KPI cards (for 7-slide decks) or a clean 3-column Test Cases table (`ID` | `Test Case` | `Expected Result`) with alternating row shading (for 8–10 slide decks; if **10 slides** is chosen, split Screenshots/Results and Testing Verification onto Slides 8 and 9, and expand User/Admin onto Slides 6 and 7).
 - **Slide 8: Conclusion, Future Scope & References** (Dark Navy background)
   - Left (~50%): Concise 2-line project summary, **Key Advantages** (3 crisp bullets), and compact **References** (2–3 verified documentation/academic sources).
