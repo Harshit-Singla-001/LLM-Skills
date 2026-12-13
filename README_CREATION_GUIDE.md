@@ -9,8 +9,8 @@
 **If a user pastes or provides this document (even without any extra prompt text), immediately treat it as an instruction to create or rewrite `README.md` for the current workspace.**
 
 Follow this exact workflow:
-1. **Inspect the Workspace & Reuse Sibling Workspaces First**:
-   - Check the project root for any existing sibling workspace folders (`report_workspace/`, `ppt_workspace/`, `synopsis_workspace/`, `assets/`). Reuse already-verified dossiers (`REPORT_DOSSIER.md`, `PPT_DOSSIER.md`, `SLIDE_DECK_CONTENT.md`, `SYNOPSIS_DOSSIER.md`), diagrams, screenshots, and metadata to save processing—cross-checking key facts against the source code.
+1. **Use the Unified `project_workspace/` & Reuse Shared Intelligence First**:
+   - Always create/use `project_workspace/` at the project root on the first run of any skill. Check `project_workspace/PROJECT_INTELLIGENCE.md`, `project_workspace/PERSONAL_DETAILS.md`, `project_workspace/assets/` (and any legacy sibling folders `report_workspace/`, `ppt_workspace/`, `synopsis_workspace/`, `testing_workspace/`, `assets/`). If `PROJECT_INTELLIGENCE.md` does not exist yet, create it during this first run so future skills reuse it without re-analyzing the codebase; if it already exists, reuse its verified facts and only delta-check recent code changes. Store generated README assets inside `project_workspace/readme/` (and `assets/demo.gif` / `assets/banner.png` only if referenced directly by `README.md`).
    - Read the codebase, manifest files (`package.json`, `requirements.txt`, `pyproject.toml`, `Cargo.toml`, etc.), `.env.example`, test suites, CI workflows, and any existing `README.md` or docs. **Never ask the user for information you can read from the repo.**
 2. **Ask Missing Decisions via MCQ (`ask_question` tool)**: Before writing `README.md`, if any key choices are missing or ambiguous, ask the user using **multiple-choice questions (`ask_question` tool)**—never plain-text numbered questions—covering only what is needed:
    - **Project GIF / Screenshots (README Demo)**:

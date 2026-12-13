@@ -17,7 +17,7 @@ The default target is **51–60 numbered main-body pages** (default **`55`** num
 
 1. Final report format: editable Word `.docx`.
 2. Never generate, export, or deliver a PDF.
-3. Store every generated report artifact, draft, diagram, script, and deliverable inside a dedicated `report_workspace/` folder.
+3. **Single Unified Workspace (`project_workspace/`)**: Always create/use `project_workspace/` at the project root on the first run of any skill, store all report artifacts inside `project_workspace/report/`, shared assets inside `project_workspace/assets/`, personal details in `project_workspace/PERSONAL_DETAILS.md`, and maintain the standardized `project_workspace/PROJECT_INTELLIGENCE.md` dossier so subsequent skills do not re-scan the repo from scratch. (If a legacy `report_workspace/` already exists, migrate/reuse its verified files into `project_workspace/report/`.)
 4. Do not scatter drafts, scripts, diagrams, or temporary files in the main project root.
 5. **Strict Read-Only Source Rule (NEVER Edit App Code)**: Do not modify original application source files, configs, or database files—even when running the app to capture screenshots. If the app fails to start, has a missing dependency, or requires credentials/login, **stop immediately** and use `ask_question` (MCQ) to present solution options to the user (never silently patch the codebase).
 6. Interactively confirm project title, target page count, and front-matter details with the user before drafting (see Section 3).
@@ -59,10 +59,11 @@ Before drafting report content or generating the DOCX, ask the user (using inter
 
 1. **Project Name / Report Title**: Confirm the exact formal title of the project to display on the cover page and declarations.
 2. **Target Page Count**: Confirm the required main-body page count (default **`51–60` pages**, targeting **`55`** numbered pages starting from Chapter 1, or accept an institution-specific target such as `40–50` or `60+`). Keep the user-facing question and options concise and clean (e.g., `"Target main-body page count?"` with options `"51–60 pages (Recommended)"`, `"40–50 pages"`, `"60+ pages"`—**do not** put internal pagination math inside the question prompt or options).
-3. **Front-Matter & Institutional Details**: Ask the user how they want to populate Title Page, Certificate, Candidate Declaration, and Acknowledgement fields (Candidate Name, Roll/Registration No., Semester & Batch, Degree/Programme, Department, Institution/College Name, Internal Supervisor Name & Designation, Course Coordinator / HOD, Training Organization & Training Dates if applicable, and Submission Date), offering three explicit options:
+3. **Front-Matter & Institutional Details**: Check `project_workspace/PERSONAL_DETAILS.md` (or `PERSONAL_DETAILS.md`) first. Ask the user how they want to populate Title Page, Certificate, Candidate Declaration, and Acknowledgement fields (Candidate Name, Roll/Registration No., Semester & Batch, Degree/Programme, Department, Institution/College Name, Internal Supervisor Name & Designation, Course Coordinator / HOD, Training Organization & Training Dates if applicable, and Submission Date), offering:
+   - **Reuse saved details from `PERSONAL_DETAILS.md` (Recommended)** *(shown first whenever `PERSONAL_DETAILS.md` already has saved values)*.
    - **Use dummy / placeholder values** cleanly marked for later replacement.
    - **Provide a file path** in the workspace from which these details can be read.
-   - **Enter the details directly** in chat.
+   - **Enter the details directly** in chat *(whenever the user enters details here, save/update them in `project_workspace/PERSONAL_DETAILS.md` or `<active_workspace>/PERSONAL_DETAILS.md` for future skills)*.
 4. **Chapter 5 Project Screenshots**: Ask using `ask_question` (MCQ) how the user wants to handle application screenshots in Chapter 5:
    - **`Allow Antigravity to run the app & capture real screenshots automatically (Recommended, strictly read-only — no code edits)`**: Launch the app without modifying any source/config files, capture genuine UI/CLI screenshots, and embed them cleanly (max 2 per page). If the app fails to start or requires login/setup, stop and ask the user via `ask_question` with solution options (e.g., *User starts/fixes app & retry*, *Switch to placeholders*, or *Skip screenshots*).
    - **`Insert replaceable screenshot placeholders (I will add screenshots myself later)`**: Reserve clean, single-click replaceable screenshot placeholder boxes (strictly max 2 per page) in Chapter 5.
@@ -74,7 +75,7 @@ If the user explicitly asks to proceed immediately with defaults/placeholders, u
 
 Before writing the report, identify the active project root and inspect its directory structure.
 
-First, **check for any existing sibling workspace folders** in the project root (`ppt_workspace/`, `synopsis_workspace/`, `assets/`, or an existing `report_workspace/`) and reuse verified resources (dossiers like `PPT_DOSSIER.md`, `SLIDE_DECK_CONTENT.md`, `SYNOPSIS_DOSSIER.md`, generated diagrams, captured screenshots, and confirmed metadata) to save processing—cross-checking key facts against the source code.
+First, **check `project_workspace/PROJECT_INTELLIGENCE.md`** (and any legacy sibling folders `report_workspace/`, `ppt_workspace/`, `synopsis_workspace/`, `testing_workspace/`, `assets/`). If `project_workspace/PROJECT_INTELLIGENCE.md` does not exist yet, create it during this first run with the standardized schema (Project Metadata, Tech Stack, Module Descriptions, Database Schema, API Endpoints, Architecture, Verified Screenshots, Evidence & Unknowns) so all future skills reuse it without re-analyzing the codebase; if it already exists, reuse its verified facts and only delta-check recent code changes.
 
 Do not assume the README provides a complete description of the project.
 

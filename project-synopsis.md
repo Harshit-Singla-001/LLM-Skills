@@ -14,7 +14,7 @@ Create a concise, professionally formatted **Project Synopsis** as an editable M
 ### Mandatory Rules
 
 1. **DOCX Only**: Final deliverable format is editable Word `.docx`. Never generate, export, or deliver a PDF.
-2. **Dedicated Workspace & Strict Read-Only Source Rule**: Store every generated artifact, dossier, script, and deliverable inside `synopsis_workspace/`. Never scatter temporary files in the main project root and **NEVER modify original application source files, configs, or database files**—even when running the app to capture screenshots. If the app fails to start, has a missing dependency, or requires login/API keys, **stop immediately** and use `ask_question` (MCQ) to present solution options to the user (never silently patch the codebase).
+2. **Single Unified Workspace (`project_workspace/`) & Strict Read-Only Source Rule**: Always create/use `project_workspace/` at the project root on the first run of any skill. Store every synopsis artifact, dossier, script, and deliverable inside `project_workspace/synopsis/`, save user-entered personal details in `project_workspace/PERSONAL_DETAILS.md`, and create/update `project_workspace/PROJECT_INTELLIGENCE.md` so subsequent skills reuse verified codebase facts without re-scanning the repo. Never scatter temporary files in the main project root and **NEVER modify original application source files, configs, or database files**—even when running the app to capture screenshots. If the app fails to start, has a missing dependency, or requires login/API keys, **stop immediately** and use `ask_question` (MCQ) to present solution options to the user (never silently patch the codebase).
 3. **Interactive Intake First**: Confirm project title, target length, and personal/institutional metadata with the user before drafting (see Section 3).
 4. **Codebase-Verified Facts Only**: Inspect the actual project repository before writing technical content. Never invent features, frameworks, libraries, algorithms, or outcomes.
 5. **Approximate Mutable Numbers**: Never hardcode mutable or non-fixed runtime/dataset counts (such as `505` records or exact live row totals). Always express mutable counts **approximately** based on context (e.g., `500+` or `around 500`), reserving exact numbers strictly for fixed architectural constants.
@@ -43,19 +43,19 @@ Use the following priority when sources disagree:
 
 ## 3. Pre-Draft Interactive Intake ("Grill-Me" Confirmation)
 
-Before asking questions, **check the workspace** for any existing sibling workspace folders (`report_workspace/`, `ppt_workspace/`, `assets/`) or an existing report `.docx` in the project root folder or inside `report_workspace/deliverables/` (or `report_workspace/working/REPORT_DOSSIER.md`), and reuse verified dossiers, diagrams, screenshots, and metadata to save processing.
+Before asking questions, **check the workspace** for `project_workspace/PROJECT_INTELLIGENCE.md`, `project_workspace/PERSONAL_DETAILS.md`, any existing sibling workspace folders (`project_workspace/`, `report_workspace/`, `ppt_workspace/`, `testing_workspace/`, `assets/`), or an existing report `.docx` in the project root folder or inside `report_workspace/deliverables/` / `project_workspace/report/deliverables/` (or `REPORT_DOSSIER.md`), and reuse verified dossiers, diagrams, screenshots, and metadata to save processing.
 
 Then ask the user concisely to confirm:
 
 1. **Project Name / Title**: Confirm the exact formal title of the project to display on the Title Page.
 2. **Synopsis Length**: Confirm target length—default **`4–6 pages (Recommended)`** (or accept a custom target).
 3. **Personal & Institutional Metadata** (Candidate Name(s), Roll No.(s), Semester & Batch, Degree & Branch, Department, Institution/College Name, Faculty Guide Name):
-   Present the options in this **exact order**:
+   Check `project_workspace/PERSONAL_DETAILS.md` (or `PERSONAL_DETAILS.md`) first. If saved details exist, offer `Reuse saved details from PERSONAL_DETAILS.md (Recommended)` first; otherwise present the options in this **exact order**:
    - **Option 1 (First)**: `Use clean dummy placeholders ([Candidate Name], [Roll No.], etc.)`
    - **Option 2 (Conditional)**:
-     - **If a report `.docx` (or `REPORT_DOSSIER.md`) exists** in the root folder or `report_workspace/deliverables/`: show `Extract from existing report (<filename>)`.
+     - **If a report `.docx` (or `REPORT_DOSSIER.md`) exists** in the root folder or `report_workspace/deliverables/` / `project_workspace/report/deliverables/`: show `Extract from existing report (<filename>)`.
      - **If NO report exists** in those locations: **do not** show the extract-from-report option; instead show `Provide a file path in the workspace`.
-   - **Option 3**: `I will enter the details directly in chat`
+   - **Option 3**: `I will enter the details directly in chat` *(whenever the user enters details here, save/update them in `project_workspace/PERSONAL_DETAILS.md` or `<active_workspace>/PERSONAL_DETAILS.md` for future skills)*
 4. **Project Screenshots**: Ask using `ask_question` (MCQ) how the user wants to handle project screenshots (keeping any inclusion compact—max 1–2 key screens—so the synopsis stays within `4–6` pages):
    - **`Allow Antigravity to run the app & capture real screenshots automatically (strictly read-only — no code edits)`**: Launch the app without modifying any source/config files and embed 1–2 genuine UI/CLI screenshots. If the app fails to start or requires login/setup, stop and ask the user via `ask_question` with solution options (e.g., *User starts/fixes app & retry*, *Switch to placeholders*, or *Skip screenshots*).
    - **`Insert replaceable screenshot placeholders (I will add screenshots myself later)`**: Reserve 1–2 clean single-click replaceable screenshot boxes.
@@ -65,7 +65,7 @@ If the user explicitly asks to proceed immediately with defaults/placeholders, u
 
 ## 4. Repository Inspection and Evidence Dossier
 
-Before writing the synopsis, identify the active project root and inspect its structure. Check for any existing sibling workspace folders (`report_workspace/`, `ppt_workspace/`, `assets/`) first—reuse verified dossiers (`REPORT_DOSSIER.md`, `PPT_DOSSIER.md`, `SLIDE_DECK_CONTENT.md`), diagrams, screenshots, and metadata to save processing, and cross-check against code.
+Before writing the synopsis, identify the active project root. Check `project_workspace/PROJECT_INTELLIGENCE.md` (and any legacy sibling folders `report_workspace/`, `ppt_workspace/`, `synopsis_workspace/`, `assets/`) first. If `project_workspace/PROJECT_INTELLIGENCE.md` does not exist yet, create it during this first run (Project Metadata, Tech Stack, Modules, DB Schema, API Endpoints, Architecture, Verified Screenshots, Evidence & Unknowns) so future skills reuse it without re-scanning the codebase; if it already exists, reuse its verified facts and only delta-check recent code changes.
 
 Inspect relevant files such as:
 

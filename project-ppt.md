@@ -16,7 +16,7 @@ Create a comprehensive, defense-ready **8-slide PowerPoint presentation** (defau
 1. **Dual Deliverable**: Produce both:
    - Structured slide-by-slide content with layout cues and speaker notes (`ppt_workspace/content/SLIDE_DECK_CONTENT.md`).
    - A clean, standalone, ready-to-run `python-pptx` script (`ppt_workspace/scripts/build_ppt.py`) and execute it to generate the final `.pptx` file (`ppt_workspace/deliverables/<Project_Name>_Presentation.pptx`).
-2. **Dedicated Workspace & Strict Read-Only Source Rule**: Store every generated artifact, dossier, script, preview render, and deliverable inside `ppt_workspace/`. Never scatter temporary files in the main project root and **NEVER modify original application source files, configs, or database files**—even when running the app to capture screenshots. If the app fails to start, has a missing dependency, or requires login/API keys, **stop immediately** and use `ask_question` (MCQ) to present solution options to the user (never silently patch the codebase).
+2. **Single Unified Workspace (`project_workspace/`) & Strict Read-Only Source Rule**: Always create/use `project_workspace/` at the project root on the first run of any skill. Store every PPT artifact, dossier, script, preview render, and deliverable inside `project_workspace/ppt/`, save user-entered personal details in `project_workspace/PERSONAL_DETAILS.md`, and create/update `project_workspace/PROJECT_INTELLIGENCE.md` so subsequent skills reuse verified codebase facts without re-scanning the repo. Never scatter temporary files in the main project root and **NEVER modify original application source files, configs, or database files**—even when running the app to capture screenshots. If the app fails to start, has a missing dependency, or requires login/API keys, **stop immediately** and use `ask_question` (MCQ) to present solution options to the user (never silently patch the codebase).
 3. **Interactive Intake First**: Confirm project title, slide count (default **8 slides**), and personal/institutional metadata with the user before drafting (see Section 3).
 4. **Codebase-Verified Facts & Approximate Mutable Numbers**: Inspect the actual project repository before writing technical content. Never invent features, tech stack versions, database collections, page counts, latency metrics, or test cases. **Never hardcode mutable or non-fixed parameters/counts** (such as live/seeded row counts, user/order totals, or fluctuating dataset sizes like `505` records)—always express mutable counts **approximately** based on context (e.g., `500+` or `around 500` instead of `505`), reserving exact numbers strictly for fixed structural constants (e.g., `3` tiers, `8` collections, `12` bcrypt rounds).
 5. **Concise Slide Density**: Slides are visual aids, not report pages. Use short, high-impact phrases, bold key terms, numbered cards, flow diagrams, and compact tables—**never** large, unreadable text paragraphs.
@@ -45,7 +45,7 @@ Use the following priority when sources disagree:
 
 ## 3. Pre-Draft Interactive Intake ("Grill-Me" Confirmation)
 
-Before asking questions, **check the workspace** for any existing sibling workspace folders (`report_workspace/`, `synopsis_workspace/`, `assets/`) or an existing report `.docx` in the project root folder or inside `report_workspace/deliverables/` (or `report_workspace/working/REPORT_DOSSIER.md`), and reuse verified dossiers, diagrams, screenshots, and metadata to save processing.
+Before asking questions, **check the workspace** for `project_workspace/PROJECT_INTELLIGENCE.md`, `project_workspace/PERSONAL_DETAILS.md`, any existing sibling workspace folders (`project_workspace/`, `report_workspace/`, `synopsis_workspace/`, `testing_workspace/`, `assets/`), or an existing report `.docx` in the project root folder or inside `report_workspace/deliverables/` / `project_workspace/report/deliverables/` (or `REPORT_DOSSIER.md`), and reuse verified dossiers, diagrams, screenshots, and metadata to save processing.
 
 Then ask the user concisely (using `ask_question` or structured prompts) to confirm:
 
@@ -55,12 +55,12 @@ Then ask the user concisely (using `ask_question` or structured prompts) to conf
    - `10 slides` — extended deck (ideal for summer training / major capstone with separate User, Admin, Security, and Testing slides).
    - `7 slides` — compact deck (ideal for minor / lab course projects).
 3. **Candidate & Institutional Metadata** (Name, Roll/Enrollment No., Semester/Batch, Degree/Branch, Department, Institution, Training Organization if applicable, Faculty Guide):
-   Present the options in this **exact order**:
+   Check `project_workspace/PERSONAL_DETAILS.md` (or `PERSONAL_DETAILS.md`) first. If saved details exist, offer `Reuse saved details from PERSONAL_DETAILS.md (Recommended)` first; otherwise present the options in this **exact order**:
    - **Option 1 (First)**: `Use clean dummy placeholders ([Candidate Name], [Roll No.], etc.)`
    - **Option 2 (Conditional)**:
-     - **If a report `.docx` (or `REPORT_DOSSIER.md`) exists** in the root folder or `report_workspace/deliverables/`: show `Extract from existing report (<filename>)`.
+     - **If a report `.docx` (or `REPORT_DOSSIER.md`) exists** in the root folder or `report_workspace/deliverables/` / `project_workspace/report/deliverables/`: show `Extract from existing report (<filename>)`.
      - **If NO report exists** in those locations: **do not** show the extract-from-report option; instead show `Provide a file path in the workspace`.
-   - **Option 3**: `I will enter the details directly in chat`
+   - **Option 3**: `I will enter the details directly in chat` *(whenever the user enters details here, save/update them in `project_workspace/PERSONAL_DETAILS.md` or `<active_workspace>/PERSONAL_DETAILS.md` for future skills)*
 4. **Project Screenshots (Results Slide)**: Ask using `ask_question` (MCQ) how the user wants to handle project screenshots on the Results slide:
    - **`Allow Antigravity to run the app & capture real screenshots automatically (Recommended, strictly read-only — no code edits)`**: Launch the app without modifying any source/config files, capture 2–3 genuine UI/CLI screenshots, and embed them cleanly. If the app fails to start or requires login/setup, stop and ask the user via `ask_question` with solution options (e.g., *User starts/fixes app & retry*, *Switch to placeholders*, or *Skip screenshots*).
    - **`Insert replaceable screenshot placeholders (I will add screenshots myself later)`**: Reserve 2–3 clean dashed-border `[ Insert screenshot ]` boxes with route/screen captions.
@@ -70,7 +70,7 @@ If the user asks to proceed immediately with defaults, use **8 slides**, clean `
 
 ## 4. Repository Inspection and Evidence Dossier
 
-Before writing slide content, identify the active project root and inspect its structure. Check for any existing sibling workspace folders (`report_workspace/`, `synopsis_workspace/`, `assets/`) first—reuse verified dossiers (`REPORT_DOSSIER.md`, `SYNOPSIS_DOSSIER.md`), diagrams, screenshots, and metadata to save processing, and cross-check key facts against the source code.
+Before writing slide content, identify the active project root. Check `project_workspace/PROJECT_INTELLIGENCE.md` (and any legacy sibling folders `report_workspace/`, `synopsis_workspace/`, `ppt_workspace/`, `assets/`) first. If `project_workspace/PROJECT_INTELLIGENCE.md` does not exist yet, create it during this first run (Project Metadata, Tech Stack, Modules, DB Schema, API Endpoints, Architecture, Verified Screenshots, Evidence & Unknowns) so future skills reuse it without re-analyzing the codebase; if it already exists, reuse its verified facts and only delta-check recent code changes.
 
 Inspect relevant files such as:
 
